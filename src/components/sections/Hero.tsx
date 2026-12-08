@@ -72,15 +72,11 @@ export default function Hero() {
       <div className="grain" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-background" />
 
-      {/* Интерактивная Three.js 3D-скульптура: отцентрована в правой половине контейнера */}
-      <div className="pointer-events-none absolute inset-0 z-10 hidden items-center pt-[var(--header-h)] lg:flex">
-        <div className="container-page flex justify-end">
-          <div className="pointer-events-auto h-[min(74svh,620px)] w-[45%] max-w-[580px] -translate-y-2">
-            <Suspense fallback={null}>
-              <HeroScene3D />
-            </Suspense>
-          </div>
-        </div>
+      {/* Полноэкранный прозрачный WebGL-слой: 3D-скульптура свободно парит в правой половине без обрезки краями */}
+      <div className="absolute inset-0 z-10 hidden lg:block">
+        <Suspense fallback={null}>
+          <HeroScene3D />
+        </Suspense>
       </div>
 
       <div className="container-page pointer-events-none relative z-20 flex flex-1 flex-col justify-center pb-14 pt-[calc(var(--header-h)+2.25rem)]">

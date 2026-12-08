@@ -113,7 +113,7 @@ export default function HeroScene3D() {
     scene.environment = envMap;
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-    camera.position.set(0, 0.12, 7.6);
+    camera.position.set(0, 0, 9.2);
 
     // Мягкий полусферный + студийный свет, чтобы тени не проваливались в чёрный
     const hemiLight = new THREE.HemisphereLight(0xe0e7ff, 0x5b21b6, 1.5);
@@ -260,6 +260,9 @@ export default function HeroScene3D() {
       });
     }
 
+    let baseX = 0;
+    let baseY = 0.08;
+
     const resize = () => {
       const rect = container.getBoundingClientRect();
       const w = Math.max(1, Math.floor(rect.width));
@@ -267,6 +270,19 @@ export default function HeroScene3D() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+
+      // Вычисляем видимую область в мировых координатах на z = 0,
+      // чтобы скульптура всегда была строго по центру правой половины без обрезки краями.
+      const vHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+      const vWidth = vHeight * camera.aspect;
+      // Макс. радиус колец + призм ~ 2.75 -> подгоняем масштаб с запасом по высоте и ширине правой половины
+      const maxHalfW = vWidth * 0.22;
+      const maxHalfH = vHeight * 0.4;
+      const fitScale = Math.min(1.02, maxHalfW / 2.85, maxHalfH / 2.85);
+      root.scale.setScalar(Math.max(0.55, fitScale));
+      baseX = vWidth * 0.235;
+      baseY = vHeight * 0.015;
+      root.position.set(baseX, baseY, 0);
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -288,6 +304,8 @@ export default function HeroScene3D() {
       targetY = (e.clientY / window.innerHeight - 0.5) * 2;
     };
     const onDown = (e: PointerEvent) => {
+      // Перехватываем вращение только в правой половине экрана, чтобы не мешать тексту и кнопкам слева
+      if (e.clientX < window.innerWidth * 0.48) return;
       dragging = true;
       lastPx = e.clientX;
       lastPy = e.clientY;
@@ -345,7 +363,8 @@ export default function HeroScene3D() {
       const desiredX = dragRotX + targetY * 0.28;
       root.rotation.y += (desiredY - root.rotation.y) * 0.065;
       root.rotation.x += (desiredX - root.rotation.x) * 0.065;
-      root.position.y = Math.sin(elapsed * 0.9) * 0.09;
+      root.position.x = baseX;
+      root.position.y = baseY + Math.sin(elapsed * 0.9) * 0.09;
 
       // Плавное кинетическое вращение скульптуры
       knotMesh.rotation.y = elapsed * 0.26;

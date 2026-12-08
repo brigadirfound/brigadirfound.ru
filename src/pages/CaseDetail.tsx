@@ -6,6 +6,7 @@ import CaseCover from "@/components/cases/CaseCover";
 import Reveal from "@/components/motion/Reveal";
 import FinalCta from "@/components/sections/FinalCta";
 import { cases, categoryLabels, getCase } from "@/content/cases";
+import { getServiceLanding } from "@/content/services";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import NotFound from "@/pages/NotFound";
 
@@ -17,6 +18,7 @@ export default function CaseDetail() {
   if (!item) return <NotFound />;
 
   const next = cases[(cases.indexOf(item) + 1) % cases.length];
+  const relatedService = item.serviceSlug ? getServiceLanding(item.serviceSlug) : undefined;
   const meta = [
     { label: "Направление", value: categoryLabels[item.category] },
     item.role && { label: "Роль", value: item.role },
@@ -31,7 +33,7 @@ export default function CaseDetail() {
             to="/cases"
             className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
+            <ArrowLeft className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-x-0.5" />
             Все кейсы
           </Link>
         </Reveal>
@@ -63,18 +65,36 @@ export default function CaseDetail() {
 
         {item.metric && (
           <Reveal className="mt-10">
-            <div className="flex flex-col gap-2 rounded-3xl border border-primary/25 bg-primary/[0.06] p-8 sm:flex-row sm:items-end sm:gap-6">
-              <p className="font-display text-5xl font-semibold leading-none text-primary sm:text-7xl">{item.metric.value}</p>
-              <p className="text-lg text-foreground/80 sm:pb-1.5">{item.metric.label}</p>
+            <div className="card-surface flex flex-col gap-2 rounded-3xl border border-primary/25 bg-primary/[0.06] p-8 sm:flex-row sm:items-end sm:gap-6">
+              <p className="font-display text-4xl font-semibold leading-none text-primary sm:text-6xl">{item.metric.value}</p>
+              <p className="text-lg text-foreground/80 sm:pb-1">{item.metric.label}</p>
             </div>
           </Reveal>
         )}
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <Reveal>
-            <h2 className="eyebrow">Задача</h2>
-            <p className="mt-4 text-pretty font-display text-xl font-medium leading-snug sm:text-2xl">{item.task}</p>
-          </Reveal>
+          <div className="space-y-10">
+            <Reveal>
+              <h2 className="eyebrow">Задача</h2>
+              <p className="mt-4 text-pretty font-display text-xl font-medium leading-snug sm:text-2xl">{item.task}</p>
+            </Reveal>
+
+            {item.stack && item.stack.length > 0 && (
+              <Reveal>
+                <h2 className="eyebrow">Стек и инструменты</h2>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {item.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-foreground/85"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+          </div>
 
           <div className="space-y-12">
             <Reveal>
@@ -109,13 +129,13 @@ export default function CaseDetail() {
 
             {item.status === "nda" && (
               <Reveal>
-                <div className="rounded-3xl border border-white/10 bg-card/70 p-6 sm:p-8">
+                <div className="card-surface rounded-3xl border border-white/10 bg-card/70 p-6 sm:p-8">
                   <p className="flex items-center gap-2 font-display text-lg font-semibold">
                     <Lock className="h-5 w-5 text-primary" />
                     Работы под NDA
                   </p>
                   <p className="mt-3 text-muted-foreground">
-                    Публично показать не могу, но пришлю примеры и расскажу подробности в личных сообщениях.
+                    Публично показать не могу, но пришлю примеры и расскажу подробности в личных сообщениях или на созвоне.
                   </p>
                   <TelegramButton label="Попросить примеры" size="md" className="mt-6" />
                 </div>
@@ -129,7 +149,7 @@ export default function CaseDetail() {
                     href={item.link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+                    className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-3 text-sm font-semibold text-primary transition-colors duration-150 hover:bg-primary hover:text-primary-foreground active:scale-[0.97]"
                   >
                     {item.link.label}
                     <ExternalLink className="h-4 w-4" />
@@ -139,6 +159,23 @@ export default function CaseDetail() {
                     {item.link.label}
                   </ButtonLink>
                 )}
+              </Reveal>
+            )}
+
+            {relatedService && (
+              <Reveal>
+                <Link
+                  to={`/services/${relatedService.slug}`}
+                  className="card-surface group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-card/50 p-5 transition-colors duration-200 hover:border-primary/40"
+                >
+                  <div>
+                    <p className="eyebrow text-primary">Нужен похожий проект?</p>
+                    <p className="mt-1.5 font-display text-base font-semibold">
+                      {relatedService.title} · {relatedService.price}
+                    </p>
+                  </div>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-1 group-hover:text-primary" />
+                </Link>
               </Reveal>
             )}
           </div>
@@ -162,7 +199,7 @@ export default function CaseDetail() {
               <Reveal key={src} delay={(i % 2) * 0.06}>
                 <img
                   src={src}
-                  alt={`${item.title} — изображение ${i + 1}`}
+                  alt={`${item.title}: изображение ${i + 1}`}
                   loading="lazy"
                   className="w-full rounded-3xl border border-white/10"
                 />
@@ -174,13 +211,13 @@ export default function CaseDetail() {
         <Reveal className="mt-20">
           <Link
             to={`/cases/${next.slug}`}
-            className="group flex flex-col gap-3 rounded-3xl border border-white/10 bg-card/60 p-6 transition-colors duration-300 hover:border-white/25 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+            className="card-surface group flex flex-col gap-3 rounded-3xl border border-white/10 bg-card/60 p-6 transition-colors duration-200 hover:border-white/25 sm:flex-row sm:items-center sm:justify-between sm:p-8"
           >
             <div>
               <p className="eyebrow">Следующий кейс</p>
               <p className="mt-3 text-balance font-display text-xl font-semibold sm:text-2xl">{next.title}</p>
             </div>
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/10 transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/10 transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
               <ArrowRight className="h-5 w-5" />
             </span>
           </Link>

@@ -11,7 +11,7 @@ export default function Faq() {
           index="05"
           eyebrow="FAQ"
           title="Частые вопросы"
-          lead="Не нашли ответ — напишите, отвечу лично."
+          lead="Не нашли ответ? Напишите в Telegram, отвечу лично."
           className="lg:sticky lg:top-28 lg:self-start"
         />
 

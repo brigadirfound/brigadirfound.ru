@@ -13,7 +13,7 @@ export default function CasesSection() {
           index="02"
           eyebrow="Кейсы"
           title="Избранные работы"
-          lead="AI-видео, креативы для брендов, сайты и онлайн-школы. Часть проектов под NDA — подробности покажу лично."
+          lead="Продукты, Telegram-боты, AI-видео, игры и онлайн-школы. Часть проектов под NDA, подробности покажу лично."
         />
         <Reveal className="shrink-0">
           <ButtonLink to="/cases" variant="secondary" size="md">

@@ -15,7 +15,7 @@ export default function FinalCta() {
           </p>
           <h2 className="display-lg mx-auto mt-5 max-w-3xl text-balance">Есть задача? Давайте обсудим</h2>
           <p className="mx-auto mt-5 max-w-xl text-pretty text-lg leading-relaxed text-foreground/75">
-            Напишите в Telegram — {site.replyTime.toLowerCase()}. Можно просто описать задачу своими словами.
+            Напишите в Telegram: {site.replyTime.toLowerCase()}. Можно просто описать задачу своими словами.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
             <TelegramButton label="Написать в Telegram" />

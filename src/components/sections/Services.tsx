@@ -1,5 +1,6 @@
 import { m, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, Code2, GraduationCap, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Code2, GraduationCap, Sparkles, type LucideIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 import { TelegramIcon } from "@/components/icons";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -67,7 +68,7 @@ function ServiceCard({ service, featured }: { service: (typeof services)[number]
   return (
     <article
       ref={ref}
-      className="spotlight flex h-full flex-col rounded-3xl border border-white/[0.08] bg-card/60 p-6 transition-colors duration-300 hover:border-white/[0.16] sm:p-8"
+      className="spotlight card-surface flex h-full flex-col rounded-3xl border border-white/[0.08] bg-card/60 p-6 transition-colors duration-200 hover:border-white/[0.16] sm:p-8"
     >
       <div className="flex items-center justify-between">
         <span className="font-mono text-sm text-muted-foreground">{service.index}</span>
@@ -90,20 +91,34 @@ function ServiceCard({ service, featured }: { service: (typeof services)[number]
         ))}
       </ul>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
-        <span className="rounded-full border border-primary/30 bg-primary/10 px-4 py-2 font-display text-sm font-semibold text-primary">
-          {service.price}
-        </span>
-        <a
-          href={site.telegram.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => reachGoal("telegram_click")}
-          className="group inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-primary"
-        >
-          Обсудить
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
+      <div className="mt-auto space-y-4 pt-8">
+        <div className="flex flex-wrap gap-2">
+          {service.pages.map((page) => (
+            <Link
+              key={page.slug}
+              to={`/services/${page.slug}`}
+              className="group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-foreground/85 transition-colors duration-150 hover:border-primary/40 hover:text-primary active:scale-[0.97]"
+            >
+              {page.label}
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </Link>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-4">
+          <span className="rounded-full border border-primary/30 bg-primary/10 px-4 py-2 font-display text-sm font-semibold text-primary">
+            {service.price}
+          </span>
+          <a
+            href={site.telegram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => reachGoal("telegram_click")}
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-primary"
+          >
+            Обсудить
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </div>
       </div>
     </article>
   );
@@ -116,7 +131,7 @@ export default function Services() {
         index="01"
         eyebrow="Услуги"
         title="Что я делаю"
-        lead="Три направления. Пишете задачу — предлагаю решение, срок и цену."
+        lead="Три направления и подробные страницы по каждой услуге. Пишете задачу, предлагаю решение, срок и цену."
       />
 
       <div className="mt-14 grid gap-4 lg:grid-cols-2 lg:grid-rows-[auto_auto]">

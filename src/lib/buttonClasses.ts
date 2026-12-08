@@ -4,7 +4,7 @@ export type ButtonVariant = "primary" | "secondary";
 export type ButtonSize = "md" | "lg";
 
 const base =
-  "group inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold transition-[transform,background-color,color,border-color,box-shadow] duration-300 active:scale-[0.98]";
+  "group inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold transition-[transform,background-color,color,border-color,box-shadow] duration-200 ease-out active:scale-[0.97]";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary text-primary-foreground hover:shadow-[0_0_48px_-8px_hsl(var(--primary)/0.7)]",

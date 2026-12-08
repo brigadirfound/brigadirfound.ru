@@ -6,6 +6,7 @@ import CaseDetail from "./pages/CaseDetail";
 import Cases from "./pages/Cases";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import ServiceDetail from "./pages/ServiceDetail";
 
 const App = () => (
   <LazyMotion features={domAnimation} strict>
@@ -17,6 +18,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/cases" element={<Cases />} />
             <Route path="/cases/:slug" element={<CaseDetail />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} />
             {/* Старые адреса */}
             <Route path="/skills" element={<Navigate to="/#about" replace />} />
             <Route path="/contact" element={<Navigate to="/#contact" replace />} />

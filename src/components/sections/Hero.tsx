@@ -1,5 +1,5 @@
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowDown, Bot, GraduationCap, MonitorSmartphone, Play, type LucideIcon } from "lucide-react";
+import { ArrowDown, Bot, Gamepad2, Play, Server, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ButtonLink, TelegramButton } from "@/components/ButtonLink";
 import HeroBackground from "@/components/HeroBackground";
@@ -53,10 +53,10 @@ function SplitWords({ text, delay = 0 }: { text: string; delay?: number }) {
 }
 
 const floatingChips: { icon: LucideIcon; title: string; meta: string; className: string; float: number }[] = [
-  { icon: Play, title: "AI-Shorts", meta: "428 тыс. просмотров", className: "right-[6%] top-[22%]", float: 6 },
-  { icon: Bot, title: "Telegram-бот", meta: "Новая заявка · сейчас", className: "right-[24%] top-[40%]", float: 7 },
-  { icon: MonitorSmartphone, title: "Лендинг", meta: "от 15 000 ₽", className: "right-[4%] top-[57%]", float: 5.5 },
-  { icon: GraduationCap, title: "GetCourse", meta: "Доступ открыт ✓", className: "right-[20%] top-[74%]", float: 6.5 },
+  { icon: Play, title: "AI-Shorts", meta: "428K за 28 дней", className: "right-[6%] top-[22%]", float: 6 },
+  { icon: Bot, title: "AI-ассистент", meta: "Python · 103 теста", className: "right-[24%] top-[40%]", float: 7 },
+  { icon: Gamepad2, title: "Игры в вебе", meta: "5 сборок · WebGL", className: "right-[4%] top-[57%]", float: 5.5 },
+  { icon: Server, title: "Подписочный бот", meta: "6 серверов · биллинг", className: "right-[20%] top-[74%]", float: 6.5 },
 ];
 
 /** Плавающие «карточки» справа от заголовка — только на больших экранах. */

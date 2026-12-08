@@ -3,7 +3,8 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { cases, categoryLabels, featuredCases, type CaseStudy } from "./src/content/cases";
-import { about, faq, hero, processSteps, services, site } from "./src/content/site";
+import { serviceLandings, type ServiceLanding } from "./src/content/services";
+import { about, faq, hero, processSteps, services, site, stackGroups } from "./src/content/site";
 
 const esc = (s: string) =>
   s
@@ -21,7 +22,9 @@ function renderHomeBody(): string {
       (s) =>
         `<article><h3>${esc(s.title)} (${esc(s.price)})</h3><p>${esc(s.lead)}</p><ul>${s.points
           .map((p) => `<li>${esc(p)}</li>`)
-          .join("")}</ul></article>`,
+          .join("")}</ul><p>${s.pages
+          .map((p) => `<a href="/services/${esc(p.slug)}/">${esc(p.label)}</a>`)
+          .join(" · ")}</p></article>`,
     )
     .join("");
   const casesHtml = featuredCases
@@ -38,16 +41,19 @@ function renderHomeBody(): string {
     .join("");
   const aboutHtml = about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
   const factsHtml = about.facts
-    .map((f) => `<li><strong>${esc(f.value)}</strong> — ${esc(f.label)}</li>`)
+    .map((f) => `<li><strong>${esc(f.value)}</strong>: ${esc(f.label)}</li>`)
+    .join("");
+  const stackHtml = stackGroups
+    .map((g) => `<section><h3>${esc(g.title)}</h3><p>${esc(g.items.join(", "))}</p></section>`)
     .join("");
 
   return `<main>
-<header><nav><a href="/">${esc(site.brand)}</a> <a href="/cases/">Все кейсы</a> <a href="${esc(site.telegram.url)}">Telegram ${esc(site.telegram.handle)}</a></nav></header>
+<header><nav><a href="/">${esc(site.brand)}</a> <a href="/cases/">Все кейсы</a> <a href="/services/sites/">Сайты</a> <a href="/services/telegram-bots/">Telegram-боты</a> <a href="/services/ai-content/">AI-контент</a> <a href="/services/getcourse/">GetCourse</a> <a href="${esc(site.telegram.url)}">Telegram ${esc(site.telegram.handle)}</a></nav></header>
 <section><h1>${esc(hero.staticLead)} ${esc(hero.titleTail)}</h1><p>${esc(hero.lead)}</p></section>
 <section id="services"><h2>Услуги и цены</h2>${servicesHtml}</section>
 <section id="cases"><h2>Избранные кейсы</h2>${casesHtml}<p><a href="/cases/">Смотреть все ${cases.length} кейсов</a></p></section>
 <section id="process"><h2>Как работаю</h2><ol>${stepsHtml}</ol></section>
-<section id="about"><h2>${esc(about.title)}</h2>${aboutHtml}<ul>${factsHtml}</ul></section>
+<section id="about"><h2>${esc(about.title)}</h2>${aboutHtml}<ul>${factsHtml}</ul><div>${stackHtml}</div><p><a href="${esc(site.github.url)}">GitHub</a> · <a href="${esc(site.gamesUrl)}">Браузерные игры</a></p></section>
 <section id="faq"><h2>Частые вопросы</h2>${faqHtml}</section>
 <footer id="contact"><p>${esc(site.brand)}, ${esc(site.location)}. Telegram: <a href="${esc(site.telegram.url)}">${esc(site.telegram.handle)}</a>, Email: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>. ${esc(site.replyTime)}.</p></footer>
 </main>`;
@@ -64,8 +70,8 @@ function renderCasesBody(): string {
     .join("");
   return `<main>
 <nav><a href="/">Главная</a> / <span>Кейсы</span></nav>
-<h1>Кейсы и проекты — ${esc(site.brand)}</h1>
-<p>Сайты под ключ, Telegram-боты, AI-контент, монтаж и техподдержка онлайн-школ на GetCourse.</p>
+<h1>Кейсы и проекты: ${esc(site.brand)}</h1>
+<p>Подписочные Telegram-боты, LLM-автоматизация, браузерные игры, AI-видео, закупка трафика у блогеров и онлайн-школы на GetCourse.</p>
 ${listHtml}
 <footer><p>Обсудить задачу: <a href="${esc(site.telegram.url)}">${esc(site.telegram.handle)}</a> · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></footer>
 </main>`;
@@ -74,7 +80,11 @@ ${listHtml}
 function renderCaseBody(c: CaseStudy): string {
   const doneHtml = c.done.map((d) => `<li>${esc(d)}</li>`).join("");
   const brandsHtml = c.brands?.length ? `<p>Бренды: ${esc(c.brands.join(", "))}.</p>` : "";
-  const metricHtml = c.metric ? `<p><strong>${esc(c.metric.value)}</strong> — ${esc(c.metric.label)}</p>` : "";
+  const metricHtml = c.metric ? `<p><strong>${esc(c.metric.value)}</strong>: ${esc(c.metric.label)}</p>` : "";
+  const stackHtml = c.stack?.length ? `<p>Стек: ${esc(c.stack.join(", "))}.</p>` : "";
+  const serviceHtml = c.serviceSlug
+    ? `<p>Услуга: <a href="/services/${esc(c.serviceSlug)}/">Подробнее об этом направлении</a></p>`
+    : "";
   const others = cases
     .filter((x) => x.slug !== c.slug)
     .slice(0, 4)
@@ -87,13 +97,44 @@ function renderCaseBody(c: CaseStudy): string {
 <h1>${esc(c.title)}</h1>
 <p>${esc(categoryLabels[c.category])}${c.period ? ` · ${esc(c.period)}` : ""}${c.role ? ` · ${esc(c.role)}` : ""}</p>
 <p>${esc(c.summary)}</p>
-${metricHtml}${brandsHtml}
+${metricHtml}${brandsHtml}${stackHtml}
 <h2>Задача</h2><p>${esc(c.task)}</p>
 <h2>Что сделано</h2><ul>${doneHtml}</ul>
 <h2>Результат</h2><p>${esc(c.result)}</p>
+${serviceHtml}
 <p>Теги: ${esc(c.tags.join(", "))}</p>
 </article>
 <section><h2>Другие кейсы</h2><ul>${others}</ul><p><a href="/cases/">Все кейсы</a> · <a href="${esc(site.telegram.url)}">Написать в Telegram ${esc(site.telegram.handle)}</a></p></section>
+</main>`;
+}
+
+function renderServiceBody(s: ServiceLanding): string {
+  const idealHtml = s.idealFor.map((i) => `<li>${esc(i)}</li>`).join("");
+  const delivHtml = s.deliverables.map((d) => `<li>${esc(d)}</li>`).join("");
+  const relCases = s.caseSlugs
+    .map((slug) => cases.find((c) => c.slug === slug))
+    .filter((c): c is CaseStudy => Boolean(c))
+    .map((c) => `<li><a href="/cases/${esc(c.slug)}/">${esc(c.title)}</a>: ${esc(c.summary)}</li>`)
+    .join("");
+  const faqHtml = s.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+  const others = serviceLandings
+    .filter((x) => x.slug !== s.slug)
+    .map((x) => `<li><a href="/services/${esc(x.slug)}/">${esc(x.title)} (${esc(x.price)})</a></li>`)
+    .join("");
+
+  return `<main>
+<nav><a href="/">Главная</a> / <a href="/#services">Услуги</a> / <span>${esc(s.title)}</span></nav>
+<article>
+<h1>${esc(s.title)}</h1>
+<p>Стоимость: ${esc(s.price)} · Сроки: ${esc(s.timeline)}</p>
+<p>${esc(s.lead)}</p>
+<h2>Кому подойдёт</h2><ul>${idealHtml}</ul>
+<h2>Что входит в работу</h2><ul>${delivHtml}</ul>
+<h2>Стек и инструменты</h2><p>${esc(s.stack.join(", "))}</p>
+<h2>Релевантные кейсы</h2><ul>${relCases}</ul>
+<h2>Частые вопросы</h2>${faqHtml}
+</article>
+<section><h2>Другие услуги</h2><ul>${others}</ul><p><a href="${esc(site.telegram.url)}">Обсудить задачу в Telegram ${esc(site.telegram.handle)}</a></p></section>
 </main>`;
 }
 
@@ -170,14 +211,14 @@ function seoPagesAndSitemap(): Plugin {
         alternateName: site.name,
         url: `${site.url}/`,
         email: `mailto:${site.email}`,
-        sameAs: [site.telegram.url],
+        sameAs: [site.telegram.url, site.github.url, site.youtubeUrl],
         address: { "@type": "PostalAddress", addressLocality: site.location, addressCountry: "RU" },
-        jobTitle: "Разработчик сайтов, Telegram-ботов и AI-контента",
+        jobTitle: "AI Product Builder, разработчик сайтов, Telegram-ботов и AI-контента",
       };
 
-      const homeTitle = "Макс Бригадир — сайты, боты и AI-контент на скорости нейросетей";
+      const homeTitle = "Макс Бригадир: AI-продукты, Telegram-боты, сайты и AI-контент";
       const homeDesc =
-        "Делаю сайты, приложения, игры, Telegram-ботов, AI-контент и монтаж под ключ. В разработке с 2016 года. Сайты — от 15 000 ₽, контент и монтаж — от 1 000 ₽.";
+        "Сайты под ключ, Telegram-боты с оплатами, LLM-автоматизация, браузерные игры, AI-видео и онлайн-школы на GetCourse. В веб-разработке с 2016 года.";
 
       write(
         "index.html",
@@ -207,9 +248,9 @@ function seoPagesAndSitemap(): Plugin {
       write(
         "cases/index.html",
         buildPageHtml(baseHtml, {
-          title: `Кейсы: сайты, Telegram-боты, AI-контент и GetCourse | ${site.brand}`,
+          title: `Кейсы: Telegram-боты, AI-контент, игры, трафик и GetCourse | ${site.brand}`,
           description:
-            "Портфолио Макса Бригадира: сайты под ключ, Telegram-боты на нейросетях, креативы для Яндекса и Okko, AI-видео и техподдержка онлайн-школ на GetCourse.",
+            "Реальные проекты Макса Бригадира: подписочные Telegram-боты, LLM-ассистент со 103 тестами, AI-Shorts на 428K, креативы для Яндекса и Okko, 5 браузерных игр и GetCourse.",
           url: `${site.url}/cases/`,
           body: renderCasesBody(),
           ld: {
@@ -227,6 +268,48 @@ function seoPagesAndSitemap(): Plugin {
           },
         }),
       );
+
+      for (const s of serviceLandings) {
+        const url = `${site.url}/services/${s.slug}/`;
+        write(
+          `services/${s.slug}/index.html`,
+          buildPageHtml(baseHtml, {
+            title: s.seoTitle,
+            description: s.seoDescription,
+            url,
+            body: renderServiceBody(s),
+            ld: {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+                    { "@type": "ListItem", position: 2, name: "Услуги", item: `${site.url}/#services` },
+                    { "@type": "ListItem", position: 3, name: s.title, item: url },
+                  ],
+                },
+                {
+                  "@type": "Service",
+                  name: s.title,
+                  description: s.seoDescription,
+                  url,
+                  provider: { "@id": `${site.url}/#person` },
+                  areaServed: "RU",
+                },
+                {
+                  "@type": "FAQPage",
+                  mainEntity: s.faq.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                  })),
+                },
+              ],
+            },
+          }),
+        );
+      }
 
       for (const c of cases) {
         const url = `${site.url}/cases/${c.slug}/`;
@@ -275,7 +358,12 @@ function seoPagesAndSitemap(): Plugin {
         }),
       );
 
-      const paths = ["/", "/cases/", ...cases.map((item) => `/cases/${item.slug}/`)];
+      const paths = [
+        "/",
+        "/cases/",
+        ...serviceLandings.map((item) => `/services/${item.slug}/`),
+        ...cases.map((item) => `/cases/${item.slug}/`),
+      ];
       const urls = paths
         .map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${day}</lastmod></url>`)
         .join("\n");

@@ -18,7 +18,7 @@ export default function Process() {
             as="li"
             key={step.title}
             delay={i * 0.08}
-            className="group relative flex flex-col rounded-3xl border border-white/[0.08] bg-card/60 p-6 transition-colors duration-300 hover:border-white/[0.16] sm:p-7"
+            className="card-surface group relative flex flex-col rounded-3xl border border-white/[0.08] bg-card/60 p-6 transition-colors duration-200 hover:border-white/[0.16] sm:p-7"
           >
             <span className="font-display text-5xl font-semibold leading-none text-transparent transition-colors duration-500 [-webkit-text-stroke:1px_hsl(var(--primary))] group-hover:text-primary">
               0{i + 1}

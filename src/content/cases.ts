@@ -153,6 +153,7 @@ export const cases: CaseStudy[] = [
     stack: ["JavaScript", "Three.js", "Phaser 3", "Web Audio API", "Godot", "GitHub Actions"],
     serviceSlug: "sites",
     cover: { motif: "browser", hue: 145, label: "5 GAMES" },
+    image: "/cases/browser-games/cover.webp",
     metric: { value: "5 игр live", label: "можно открыть и поиграть прямо в браузере" },
     task: "Доводить игровые концепции до живых браузерных сборок, которые работают без установки, быстро грузятся, держат стабильный FPS и годятся для зарубежных веб-площадок и отборов в геймдев-студии.",
     done: [
@@ -235,6 +236,7 @@ export const cases: CaseStudy[] = [
     ],
     result:
       "Посты из Telegram зеркалируются в MAX автоматически без ручного копирования и без дублей после перезапуска сервера.",
+    link: { href: "https://github.com/brigadirfound/tg-max-bot", label: "Открыть код на GitHub" },
   },
   {
     slug: "stomatology-kazan",

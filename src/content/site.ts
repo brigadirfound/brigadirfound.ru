@@ -86,6 +86,7 @@ export const services: ServiceOverview[] = [
     pages: [
       { slug: "sites", label: "Сайты под ключ" },
       { slug: "telegram-bots", label: "Telegram-боты и AI" },
+      { slug: "telegram-max-bot", label: "Перенос Telegram -> MAX" },
     ],
   },
   {

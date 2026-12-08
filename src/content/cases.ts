@@ -223,7 +223,7 @@ export const cases: CaseStudy[] = [
       "Продакшен-бот на Node.js для автоматического зеркалирования Telegram-канала в MAX: альбомы, форматирование, кнопки-ссылки, пропуск рекламы по erid и защита от дублей.",
     tags: ["Node.js", "grammY", "Автотесты"],
     stack: ["Node.js 22", "grammY", "MAX Bot API", "node:test", "Linux / systemd", "Proxy"],
-    serviceSlug: "telegram-bots",
+    serviceSlug: "telegram-max-bot",
     cover: { motif: "network", hue: 265, label: "47", caption: "тестов · Telegram -> MAX" },
     metric: { value: "47 тестов", label: "нативный node:test, защита от дублей и фильтр erid" },
     task: "Автоматизировать перенос публикаций из Telegram-канала в канал на платформе MAX без потери медиа-альбомов, разметки и ссылок и с обязательным пропуском рекламных постов.",

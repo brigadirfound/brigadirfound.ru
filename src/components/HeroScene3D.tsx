@@ -11,25 +11,58 @@ function buildStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   pmrem.compileEquirectangularShader();
 
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x06060c);
+  envScene.background = new THREE.Color(0x282154);
+
+  // Мягкий студийный купол с градиентом (фиолетовый -> индиго -> светлый верх),
+  // чтобы металл отражал объёмный свет со всех сторон, а не чёрную пустоту.
+  const domeGeo = new THREE.SphereGeometry(18, 32, 24);
+  const domeMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    vertexShader: /* glsl */ `
+      varying vec3 vPos;
+      void main() {
+        vPos = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      varying vec3 vPos;
+      void main() {
+        float h = clamp(vPos.y * 0.5 + 0.5, 0.0, 1.0);
+        vec3 bottom = vec3(0.14, 0.10, 0.30);
+        vec3 mid = vec3(0.36, 0.24, 0.68);
+        vec3 top = vec3(0.76, 0.86, 1.0);
+        vec3 col = mix(bottom, mid, smoothstep(0.0, 0.55, h));
+        col = mix(col, top, smoothstep(0.55, 1.0, h));
+        // Лаймовый рефлекс справа-сверху
+        float limeSpot = pow(max(dot(normalize(vPos), normalize(vec3(0.75, 0.45, 0.45))), 0.0), 5.0);
+        col += vec3(0.83, 1.0, 0.25) * limeSpot * 0.85;
+        // Циановый рефлекс снизу-справа
+        float cyanSpot = pow(max(dot(normalize(vPos), normalize(vec3(0.4, -0.6, 0.65))), 0.0), 4.0);
+        col += vec3(0.25, 0.80, 1.0) * cyanSpot * 0.7;
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+  envScene.add(new THREE.Mesh(domeGeo, domeMat));
 
   const panels: { color: number; pos: [number, number, number]; rot: [number, number, number]; size: [number, number] }[] = [
     // Верхний яркий белый софтбокс для чёткого студийного блика
-    { color: 0xffffff, pos: [0, 7, 3], rot: [Math.PI / 2.4, 0, 0], size: [10, 3.2] },
+    { color: 0xffffff, pos: [0, 7.5, 3.5], rot: [Math.PI / 2.3, 0, 0], size: [12, 4.2] },
     // Лаймовый акцентный стрип-лайт справа сверху
-    { color: 0xd4ff2e, pos: [7, 3.5, 4], rot: [0, -Math.PI / 2.8, 0], size: [6, 2.2] },
-    // Электрический фиолетовый контровой свет слева
-    { color: 0x7c3aed, pos: [-7.5, 1.5, 2], rot: [0, Math.PI / 2.2, 0], size: [8, 5] },
+    { color: 0xd4ff2e, pos: [7, 3.5, 4], rot: [0, -Math.PI / 2.8, 0], size: [7.5, 3.0] },
+    // Яркий лавандово-фиолетовый свет слева
+    { color: 0xa78bfa, pos: [-7.5, 1.8, 3], rot: [0, Math.PI / 2.2, 0], size: [9, 6] },
     // Холодный циановый заполняющий свет снизу-спереди
-    { color: 0x38bdf8, pos: [2, -6.5, 4], rot: [-Math.PI / 2.5, 0, 0], size: [7, 2.8] },
-    // Мягкий белый контровой сзади-сверху для обводки граней
-    { color: 0xe2e8f0, pos: [-2, 4, -7], rot: [0, 0, 0], size: [8, 2.5] },
-    // Тёплый лаймовый нижний рефлекс
-    { color: 0xbef264, pos: [-4, -5, -4], rot: [-Math.PI / 3, Math.PI / 4, 0], size: [5, 2] },
+    { color: 0x38bdf8, pos: [2, -6.5, 4.5], rot: [-Math.PI / 2.5, 0, 0], size: [8, 3.5] },
+    // Фронтальный мягкий свет для высветления передних граней
+    { color: 0xe0e7ff, pos: [-1, 1.5, 8], rot: [0, Math.PI, 0], size: [9, 4.5] },
+    // Контровой белый сзади-сверху
+    { color: 0xf8fafc, pos: [-2, 4, -7], rot: [0, 0, 0], size: [9, 3] },
   ];
 
-  const geos: THREE.BufferGeometry[] = [];
-  const mats: THREE.Material[] = [];
+  const geos: THREE.BufferGeometry[] = [domeGeo];
+  const mats: THREE.Material[] = [domeMat];
 
   for (const p of panels) {
     const geo = new THREE.PlaneGeometry(p.size[0], p.size[1]);
@@ -82,10 +115,17 @@ export default function HeroScene3D() {
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
     camera.position.set(0, 0.12, 7.6);
 
-    // 3-точечный студийный свет + внутреннее свечение ядра
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    // Мягкий полусферный + студийный свет, чтобы тени не проваливались в чёрный
+    const hemiLight = new THREE.HemisphereLight(0xe0e7ff, 0x5b21b6, 1.5);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
     keyLight.position.set(4, 6, 5);
     scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xc4b5fd, 1.3);
+    fillLight.position.set(-4, 2, 6);
+    scene.add(fillLight);
 
     const limeLight = new THREE.PointLight(0xd4ff2e, 14, 14, 1.6);
     limeLight.position.set(3.2, 2.2, 3.2);
@@ -104,18 +144,20 @@ export default function HeroScene3D() {
 
     const disposables: (THREE.BufferGeometry | THREE.Material | THREE.Texture)[] = [envMap];
 
-    // 1. Главная скульптура: высокодетализированный скульптурный узел (жидкий тёмный хром + clearcoat + иридесценция)
-    const knotGeo = new THREE.TorusKnotGeometry(1.12, 0.34, 240, 48, 2, 3);
+    // 1. Главная скульптура: светлый жидкий перламутровый хром + иридесценция (фиолетовый / циан / лайм)
+    const knotGeo = new THREE.TorusKnotGeometry(1.08, 0.33, 240, 48, 2, 3);
     const knotMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x11111d),
-      metalness: 0.94,
-      roughness: 0.11,
+      color: new THREE.Color(0xc7d2fe),
+      emissive: new THREE.Color(0x2b1963),
+      emissiveIntensity: 0.28,
+      metalness: 0.76,
+      roughness: 0.16,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
-      iridescence: 0.9,
-      iridescenceIOR: 1.42,
-      iridescenceThicknessRange: [180, 520],
-      envMapIntensity: 2.35,
+      clearcoatRoughness: 0.05,
+      iridescence: 1.0,
+      iridescenceIOR: 1.36,
+      iridescenceThicknessRange: [220, 620],
+      envMapIntensity: 1.75,
     });
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
     root.add(knotMesh);
@@ -138,12 +180,12 @@ export default function HeroScene3D() {
     root.add(coreLight);
     disposables.push(coreGeo, coreMat);
 
-    // 3. Два объёмных металлических гироскопических кольца (фрезерованный титан + лаймовые дуги)
+    // 3. Два объёмных металлических гироскопических кольца (полированный титан + лаймовые дуги)
     const ringMatDark = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x222336),
-      metalness: 0.95,
-      roughness: 0.18,
-      envMapIntensity: 2.0,
+      color: new THREE.Color(0x94a3b8),
+      metalness: 0.86,
+      roughness: 0.22,
+      envMapIntensity: 1.8,
     });
     const ringAccentMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(0xd4ff2e),

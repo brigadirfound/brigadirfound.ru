@@ -11,10 +11,10 @@ function buildStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   pmrem.compileEquirectangularShader();
 
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x14102b);
+  envScene.background = new THREE.Color(0x161230);
 
-  // Глубокий контрастный студийный купол (тёмный индиго -> насыщенный фиолетовый -> кобальт),
-  // чтобы хром был глубоким графитово-фиолетовым с яркими лаймовыми и циановыми бликами, а не чёрным и не белым.
+  // Студийный купол в точной палитре сайта (глубокий фиолетовый фон + кислотно-лаймовые и белые блики)
+  // для эффекта настоящего Liquid Glass с зелёным кислотным отливом.
   const domeGeo = new THREE.SphereGeometry(18, 32, 24);
   const domeMat = new THREE.ShaderMaterial({
     side: THREE.BackSide,
@@ -29,15 +29,18 @@ function buildStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
       varying vec3 vPos;
       void main() {
         float h = clamp(vPos.y * 0.5 + 0.5, 0.0, 1.0);
-        vec3 bottom = vec3(0.06, 0.05, 0.14);
-        vec3 mid = vec3(0.20, 0.12, 0.44);
-        vec3 top = vec3(0.30, 0.28, 0.66);
+        vec3 bottom = vec3(0.08, 0.07, 0.18);
+        vec3 mid = vec3(0.24, 0.16, 0.52);
+        vec3 top = vec3(0.18, 0.34, 0.28);
         vec3 col = mix(bottom, mid, smoothstep(0.0, 0.55, h));
         col = mix(col, top, smoothstep(0.55, 1.0, h));
-        float limeSpot = pow(max(dot(normalize(vPos), normalize(vec3(0.75, 0.45, 0.45))), 0.0), 6.0);
-        col += vec3(0.83, 1.0, 0.18) * limeSpot * 1.1;
-        float cyanSpot = pow(max(dot(normalize(vPos), normalize(vec3(-0.4, -0.55, 0.65))), 0.0), 5.0);
-        col += vec3(0.18, 0.72, 1.0) * cyanSpot * 0.85;
+        // Яркий кислотно-лаймовый рефлекс
+        float lime1 = pow(max(dot(normalize(vPos), normalize(vec3(0.7, 0.5, 0.5))), 0.0), 4.0);
+        float lime2 = pow(max(dot(normalize(vPos), normalize(vec3(-0.6, -0.4, 0.65))), 0.0), 5.0);
+        col += vec3(0.83, 1.0, 0.18) * (lime1 * 1.35 + lime2 * 0.95);
+        // Электрический фиолетовый рефлекс сбоку
+        float vio = pow(max(dot(normalize(vPos), normalize(vec3(-0.75, 0.35, -0.3))), 0.0), 4.0);
+        col += vec3(0.56, 0.28, 1.0) * vio * 0.95;
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -45,16 +48,16 @@ function buildStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   envScene.add(new THREE.Mesh(domeGeo, domeMat));
 
   const panels: { color: number; pos: [number, number, number]; rot: [number, number, number]; size: [number, number] }[] = [
-    // Узкий верхний белый стрип-лайт для чёткого металлического блика (не засвечивает весь объект)
-    { color: 0xf8fafc, pos: [0.5, 7.5, 2.5], rot: [Math.PI / 2.2, 0, 0], size: [7.5, 1.6] },
-    // Насыщенный лаймовый акцент справа-сверху
-    { color: 0xd4ff2e, pos: [7, 3.2, 3.5], rot: [0, -Math.PI / 2.7, 0], size: [6.5, 2.0] },
-    // Электрический фиолетовый контровой слева
-    { color: 0x7c3aed, pos: [-7.5, 1.5, 2.5], rot: [0, Math.PI / 2.2, 0], size: [8, 4.5] },
-    // Циановый рефлекс снизу
-    { color: 0x38bdf8, pos: [1.5, -6.8, 3.5], rot: [-Math.PI / 2.4, 0, 0], size: [6.5, 2.2] },
-    // Тонкий контровой сзади для силуэта
-    { color: 0xc4b5fd, pos: [-2, 3.5, -7.5], rot: [0, 0, 0], size: [7, 2.0] },
+    // Острый белый стеклянный блик сверху (эффект жидкого стекла)
+    { color: 0xffffff, pos: [0.8, 7.6, 3.0], rot: [Math.PI / 2.2, 0, 0], size: [8.5, 1.8] },
+    // Яркий кислотно-зелёный софтбокс справа
+    { color: 0xd4ff2e, pos: [7.2, 2.8, 3.8], rot: [0, -Math.PI / 2.6, 0], size: [7.5, 2.8] },
+    // Второй кислотно-лаймовый стрип снизу-слева для преломления по контуру
+    { color: 0xa3e635, pos: [-6.5, -3.5, 4.0], rot: [-Math.PI / 4, Math.PI / 2.6, 0], size: [6.5, 2.2] },
+    // Фиолетовый свет сайта слева-сверху
+    { color: 0x8b5cf6, pos: [-7.5, 2.5, 1.5], rot: [0, Math.PI / 2.1, 0], size: [8.5, 4.5] },
+    // Белый контровой сзади для «мокрого» стеклянного контура
+    { color: 0xecfccb, pos: [-1.5, 3.5, -7.2], rot: [0, 0, 0], size: [8, 2.4] },
   ];
 
   const geos: THREE.BufferGeometry[] = [domeGeo];
@@ -100,7 +103,7 @@ export default function HeroScene3D() {
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.18;
     renderer.domElement.className = "block h-full w-full select-none touch-none";
     container.appendChild(renderer.domElement);
 
@@ -140,63 +143,84 @@ export default function HeroScene3D() {
 
     const disposables: (THREE.BufferGeometry | THREE.Material | THREE.Texture)[] = [envMap];
 
-    // 1. Главная скульптура: графитово-фиолетовый жидкий хром с контрастной иридесценцией
-    const knotGeo = new THREE.TorusKnotGeometry(1.08, 0.33, 240, 48, 2, 3);
+    // 1. Главная скульптура: Liquid Glass с кислотно-зелёным оттенком и реальным преломлением (transmission + IOR)
+    const knotGeo = new THREE.TorusKnotGeometry(1.08, 0.34, 240, 48, 2, 3);
     const knotMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x3f3a72),
-      emissive: new THREE.Color(0x1b1140),
-      emissiveIntensity: 0.24,
-      metalness: 0.88,
-      roughness: 0.14,
+      color: new THREE.Color(0x9ef01a),
+      emissive: new THREE.Color(0x1e3508),
+      emissiveIntensity: 0.32,
+      metalness: 0.08,
+      roughness: 0.05,
+      transmission: 0.86,
+      thickness: 1.8,
+      ior: 1.46,
+      attenuationColor: new THREE.Color(0xd4ff2e),
+      attenuationDistance: 1.15,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
-      iridescence: 1.0,
-      iridescenceIOR: 1.38,
-      iridescenceThicknessRange: [260, 580],
-      envMapIntensity: 1.45,
+      clearcoatRoughness: 0.02,
+      specularColor: new THREE.Color(0xeaff7b),
+      specularIntensity: 1.25,
+      iridescence: 0.72,
+      iridescenceIOR: 1.33,
+      iridescenceThicknessRange: [200, 520],
+      envMapIntensity: 2.1,
     });
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
     root.add(knotMesh);
     disposables.push(knotGeo, knotMat);
 
-    // 2. Внутренний гранёный лаймовый кристалл + динамический источник света в центре узла
-    const coreGeo = new THREE.OctahedronGeometry(0.38, 0);
+    // 2. Внутренний гранёный кислотно-лаймовый кристалл + мягкая фиолетовая аура,
+    // которые красиво преломляются сквозь жидкое стекло узла
+    const coreGeo = new THREE.OctahedronGeometry(0.46, 0);
     const coreMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x84cc16),
-      emissive: new THREE.Color(0xd4ff2e),
-      emissiveIntensity: 1.15,
-      metalness: 0.35,
-      roughness: 0.12,
+      color: new THREE.Color(0xd4ff2e),
+      emissive: new THREE.Color(0xbef264),
+      emissiveIntensity: 1.7,
+      metalness: 0.15,
+      roughness: 0.08,
       clearcoat: 1,
       flatShading: true,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     root.add(coreMesh);
 
-    const coreLight = new THREE.PointLight(0xd4ff2e, 9, 6.5, 1.8);
-    root.add(coreLight);
-    disposables.push(coreGeo, coreMat);
+    const innerAuraGeo = new THREE.SphereGeometry(0.76, 32, 32);
+    const innerAuraMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0x6d28d9),
+      transparent: true,
+      opacity: 0.34,
+      depthWrite: false,
+    });
+    const innerAura = new THREE.Mesh(innerAuraGeo, innerAuraMat);
+    root.add(innerAura);
 
-    // 3. Два объёмных металлических гироскопических кольца (тёмный титан + лаймовые дуги)
-    const ringMatDark = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x4f4b7a),
-      metalness: 0.9,
-      roughness: 0.2,
-      envMapIntensity: 1.5,
+    const coreLight = new THREE.PointLight(0xd4ff2e, 14, 7.5, 1.6);
+    root.add(coreLight);
+    disposables.push(coreGeo, coreMat, innerAuraGeo, innerAuraMat);
+
+    // 3. Два стеклянно-металлических кольца в цвет сайта (тёмное стекло + кислотно-лаймовые и фиолетовые дуги)
+    const ringMatDark = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(0x3b356b),
+      metalness: 0.45,
+      roughness: 0.12,
+      clearcoat: 1,
+      transparent: true,
+      opacity: 0.65,
+      envMapIntensity: 1.8,
     });
     const ringAccentMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(0xd4ff2e),
       emissive: new THREE.Color(0xd4ff2e),
-      emissiveIntensity: 0.9,
-      metalness: 0.6,
-      roughness: 0.2,
+      emissiveIntensity: 1.25,
+      metalness: 0.4,
+      roughness: 0.15,
     });
     const ringCyanMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x38bdf8),
-      emissive: new THREE.Color(0x38bdf8),
-      emissiveIntensity: 0.85,
-      metalness: 0.6,
-      roughness: 0.2,
+      color: new THREE.Color(0xa78bfa),
+      emissive: new THREE.Color(0x8b5cf6),
+      emissiveIntensity: 1.05,
+      metalness: 0.4,
+      roughness: 0.15,
     });
     disposables.push(ringMatDark, ringAccentMat, ringCyanMat);
 
@@ -221,21 +245,24 @@ export default function HeroScene3D() {
     root.add(ring2Group);
     disposables.push(r1Geo, r1ArcGeo, r2Geo, r2ArcGeo);
 
-    // 4. Орбитальные хрустально-хромированные микро-призмы (настоящие 3D-объекты с бликами)
+    // 4. Орбитальные стеклянные и кислотно-лаймовые микро-призмы
     const shardGeo = new THREE.OctahedronGeometry(0.085, 0);
     const shardChromeMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0xdbeafe),
-      metalness: 0.96,
+      color: new THREE.Color(0xc4b5fd),
+      metalness: 0.25,
       roughness: 0.06,
+      transmission: 0.72,
+      thickness: 0.6,
+      ior: 1.45,
       clearcoat: 1,
-      envMapIntensity: 2.5,
+      envMapIntensity: 2.2,
     });
     const shardLimeMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(0xd4ff2e),
       emissive: new THREE.Color(0xd4ff2e),
-      emissiveIntensity: 1.1,
-      metalness: 0.4,
-      roughness: 0.15,
+      emissiveIntensity: 1.25,
+      metalness: 0.3,
+      roughness: 0.12,
     });
     disposables.push(shardGeo, shardChromeMat, shardLimeMat);
 

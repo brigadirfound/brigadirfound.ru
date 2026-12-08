@@ -17,7 +17,7 @@ function RotatingWord({ words }: { words: string[] }) {
   }, [words.length]);
 
   return (
-    <span className="relative block h-[1.16em] overflow-hidden text-primary">
+    <span className="relative block h-[1.18em] overflow-hidden text-primary">
       <AnimatePresence initial={false}>
         <m.span
           key={words[index]}
@@ -70,19 +70,19 @@ export default function Hero() {
       <HeroBackground />
       <div className="pointer-events-none absolute inset-0 bg-background/15 lg:bg-[linear-gradient(90deg,hsl(var(--background)/0.78)_0%,hsl(var(--background)/0.34)_52%,transparent_100%)]" />
       <div className="grain" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-background" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-background" />
 
-      {/* Интерактивная Three.js 3D-сцена справа от заголовка на широких экранах */}
-      <div className="absolute inset-y-0 right-0 z-10 hidden w-[46%] items-center justify-center pt-[var(--header-h)] lg:flex xl:w-[48%]">
-        <div className="h-[min(78vh,680px)] w-full max-w-[680px]">
+      {/* Интерактивная Three.js 3D-скульптура: выровнена по верхней-средней оси заголовка */}
+      <div className="absolute inset-x-0 top-0 z-10 hidden h-[calc(100svh-3rem)] justify-end pt-[calc(var(--header-h)+0.5rem)] lg:flex">
+        <div className="mr-[2vw] h-[min(74svh,640px)] w-[44vw] max-w-[660px] -translate-y-4">
           <Suspense fallback={null}>
             <HeroScene3D />
           </Suspense>
         </div>
       </div>
 
-      <div className="container-page pointer-events-none relative z-20 flex flex-1 flex-col justify-center pb-24 pt-[calc(var(--header-h)+3.5rem)]">
-        <div className="pointer-events-auto lg:max-w-[58%]">
+      <div className="container-page pointer-events-none relative z-20 flex flex-1 flex-col justify-center pb-14 pt-[calc(var(--header-h)+2.25rem)]">
+        <div className="pointer-events-auto lg:max-w-[56%]">
           <m.p
             {...motionProps(0)}
             className="inline-flex w-fit items-center gap-2.5 rounded-full border border-white/10 bg-background/40 px-3.5 py-1.5 text-xs font-medium text-foreground/80 backdrop-blur-md"
@@ -91,7 +91,7 @@ export default function Hero() {
             {hero.status}
           </m.p>
 
-          <h1 className="display-xl mt-7 max-w-4xl">
+          <h1 className="display-xl mt-5 max-w-4xl">
             <span className="sr-only">{srTitle}</span>
             <span aria-hidden="true" className="block">
               {reduce ? (
@@ -108,22 +108,22 @@ export default function Hero() {
             </span>
           </h1>
 
-          <m.p {...motionProps(0.45)} className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-foreground/80 sm:text-lg">
+          <m.p {...motionProps(0.45)} className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-foreground/80 sm:text-[17px]">
             {hero.lead}
           </m.p>
 
-          <m.div {...motionProps(0.55)} className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <m.div {...motionProps(0.55)} className="mt-7 flex flex-col gap-3 sm:flex-row">
             <TelegramButton />
             <ButtonLink to="/#cases" variant="secondary">
               Смотреть кейсы
             </ButtonLink>
           </m.div>
 
-          <m.dl {...motionProps(0.7)} className="mt-14 grid max-w-2xl grid-cols-2 gap-x-4 gap-y-5 border-t border-white/10 pt-6 sm:grid-cols-4">
+          <m.dl {...motionProps(0.7)} className="mt-10 grid max-w-2xl grid-cols-2 gap-x-4 gap-y-4 border-t border-white/10 pt-5 sm:grid-cols-4">
             {hero.facts.map((fact) => (
               <div key={fact.label}>
                 <dt className="eyebrow text-[10px] sm:text-xs">{fact.label}</dt>
-                <dd className="mt-1.5 font-display text-sm font-semibold sm:text-lg">{fact.value}</dd>
+                <dd className="mt-1 font-display text-sm font-semibold sm:text-base">{fact.value}</dd>
               </div>
             ))}
           </m.dl>
@@ -133,7 +133,7 @@ export default function Hero() {
       <a
         href="#services"
         aria-label="Прокрутить к услугам"
-        className="absolute bottom-8 right-4 z-20 hidden h-12 w-12 items-center justify-center rounded-full border border-white/15 text-muted-foreground transition-colors hover:border-white/30 hover:text-foreground sm:right-6 md:flex lg:right-8"
+        className="absolute bottom-7 right-4 z-20 hidden h-12 w-12 items-center justify-center rounded-full border border-white/15 text-muted-foreground transition-colors hover:border-white/30 hover:text-foreground sm:right-6 md:flex lg:right-8"
       >
         <ArrowDown className="h-5 w-5 motion-safe:animate-bounce" />
       </a>

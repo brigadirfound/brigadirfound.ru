@@ -91,10 +91,10 @@
 
   .display-xl {
     @apply font-display font-semibold tracking-[-0.035em];
-    /* учитываем и высоту экрана, чтобы первый экран влезал на ноутбуках */
-    font-size: clamp(2.1rem, min(8vw, 11.5vh), 6rem);
-    font-size: clamp(2.1rem, min(8vw, 11.5svh), 6rem);
-    line-height: 1.02;
+    /* учитываем и высоту экрана, чтобы первый экран влезал на ноутбуках без обрезки */
+    font-size: clamp(1.85rem, min(4.5vw, 7.6vh), 4.35rem);
+    font-size: clamp(1.85rem, min(4.5vw, 7.6svh), 4.35rem);
+    line-height: 1.06;
   }
 
   .display-lg {

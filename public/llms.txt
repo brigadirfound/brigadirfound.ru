@@ -1,0 +1,20 @@
+# Максим Пономарёв (Макс Бригадир) - brigadirfound.ru
+
+> AI-разработчик, продакт-инженер и креатор: сайты и веб-приложения, Telegram-боты и Mini Apps с оплатой и админками, автоматизация процессов и AI-видеопродакшн.
+
+- Сайт: https://brigadirfound.ru/
+- Telegram: https://t.me/brigadirfound
+- GitHub: https://github.com/brigadirfound
+- Карта сайта: https://brigadirfound.ru/sitemap.xml
+
+## Услуги
+
+- [Разработка Telegram-ботов и Mini Apps](https://brigadirfound.ru/services/telegram-bots/): боты с оплатой, подписками, CRM/админ-панелями и интеграциями.
+- [Разработка сайтов и веб-приложений](https://brigadirfound.ru/services/web-development/): лендинги, SaaS-кабинеты, быстрый фронтенд (React, Vite, Three.js), техническое SEO.
+- [AI-видеопродакшн и генеративный контент](https://brigadirfound.ru/services/ai-video/): рекламные ролики, Reels/Shorts, визуальные концепты на базе современных нейросетей.
+- [Автоматизация и AI-агенты](https://brigadirfound.ru/services/ai-automation/): интеграции API, пайплайны обработки данных, кастомные боты-ассистенты.
+
+## Кейсы
+
+- [AI-видеопродакшн](https://brigadirfound.ru/cases/ai-video-production/)
+- Все кейсы и портфолио доступны на главной странице: https://brigadirfound.ru/

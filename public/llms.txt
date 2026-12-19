@@ -1,6 +1,6 @@
 # Максим Пономарёв (Макс Бригадир) - brigadirfound.ru
 
-> AI-разработчик, продакт-инженер и креатор: сайты и веб-приложения, Telegram-боты и Mini Apps с оплатой и админками, автоматизация процессов и AI-видеопродакшн.
+> AI-разработчик, продакт-инженер и AI-креатор: сайты и веб-приложения, Telegram-боты и LLM-автоматизация, боты кросспостинга Telegram -> MAX, AI-видеопродакшн и техподдержка онлайн-школ GetCourse.
 
 - Сайт: https://brigadirfound.ru/
 - Telegram: https://t.me/brigadirfound
@@ -9,12 +9,18 @@
 
 ## Услуги
 
-- [Разработка Telegram-ботов и Mini Apps](https://brigadirfound.ru/services/telegram-bots/): боты с оплатой, подписками, CRM/админ-панелями и интеграциями.
-- [Разработка сайтов и веб-приложений](https://brigadirfound.ru/services/web-development/): лендинги, SaaS-кабинеты, быстрый фронтенд (React, Vite, Three.js), техническое SEO.
-- [AI-видеопродакшн и генеративный контент](https://brigadirfound.ru/services/ai-video/): рекламные ролики, Reels/Shorts, визуальные концепты на базе современных нейросетей.
-- [Автоматизация и AI-агенты](https://brigadirfound.ru/services/ai-automation/): интеграции API, пайплайны обработки данных, кастомные боты-ассистенты.
+- [Создание сайтов и лендингов под ключ](https://brigadirfound.ru/services/sites/): от 15 000 ₽, React/Vite со статическим SEO, Tilda или WordPress.
+- [Разработка Telegram-ботов и LLM-автоматизации](https://brigadirfound.ru/services/telegram-bots/): от 15 000 ₽, подписки, оплаты, рефералка, AI-ассистенты, автотесты, деплой на сервер.
+- [Бот переноса постов Telegram -> MAX под ключ](https://brigadirfound.ru/services/telegram-max-bot/): от 10 000 ₽, альбомы, разметка, фильтр маркированной рекламы erid, 47 автотестов.
+- [AI-видео, рекламные креативы и контент-пайплайны](https://brigadirfound.ru/services/ai-content/): от 5 000 ₽, Seedance/Kling/Wan/Hailuo/Suno/ffmpeg.
+- [Техподдержка онлайн-школ на GetCourse](https://brigadirfound.ru/services/getcourse/): воронки, рассылки, доступы, потоки, видеоуроки.
 
-## Кейсы
+## Ключевые кейсы
 
-- [AI-видеопродакшн](https://brigadirfound.ru/cases/ai-video-production/)
-- Все кейсы и портфолио доступны на главной странице: https://brigadirfound.ru/
+- [AI-Shorts «Юмор ФМ»: 428 585 просмотров за 28 дней](https://brigadirfound.ru/cases/ai-shorts/)
+- [AI-видеопродакшн без съёмок под ключ](https://brigadirfound.ru/cases/ai-video-production/)
+- [Креативы и мемы для Яндекса, Okko, Mamba и «Пяти Озёр»](https://brigadirfound.ru/cases/brand-creatives/)
+- [Личный AI-ассистент в Telegram (103 автотеста)](https://brigadirfound.ru/cases/telegram-assistant/)
+- [Подписочный Telegram-сервис: биллинг, трекинг и 6 серверов](https://brigadirfound.ru/cases/subscription-platform/)
+- [Бот переноса постов Telegram -> MAX (47 автотестов)](https://brigadirfound.ru/cases/tg-max-bot/)
+- [5 браузерных и 3D-игр с AI](https://brigadirfound.ru/cases/browser-games/)

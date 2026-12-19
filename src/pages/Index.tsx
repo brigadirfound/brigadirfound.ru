@@ -1,6 +1,7 @@
 import About from "@/components/sections/About";
 import Brands from "@/components/sections/Brands";
 import CasesSection from "@/components/sections/CasesSection";
+import CostCalculator from "@/components/sections/CostCalculator";
 import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
 import Hero from "@/components/sections/Hero";
@@ -18,6 +19,7 @@ export default function Index() {
       <Marquee />
       <Brands />
       <Services />
+      <CostCalculator />
       <CasesSection />
       <Process />
       <About />

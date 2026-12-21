@@ -211,7 +211,16 @@ function seoPagesAndSitemap(): Plugin {
         alternateName: site.name,
         url: `${site.url}/`,
         email: `mailto:${site.email}`,
-        sameAs: [site.telegram.url, site.github.url, site.youtubeUrl],
+        sameAs: [
+          site.telegram.url,
+          site.github.url,
+          site.youtubeUrl,
+          "https://dev.to/brigadirfound",
+          "https://habr.com/ru/users/brigadirfound/",
+          "https://dtf.ru/id3582842",
+          "https://pikabu.ru/@brigadirfound",
+          "https://vc.ru/id6221647",
+        ],
         address: { "@type": "PostalAddress", addressLocality: site.location, addressCountry: "RU" },
         jobTitle: "AI Product Builder, разработчик сайтов, Telegram-ботов и AI-контента",
       };

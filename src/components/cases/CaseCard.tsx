@@ -34,7 +34,7 @@ interface CaseCardProps {
 export default function CaseCard({ item, large = false }: CaseCardProps) {
   return (
     <Link
-      to={`/cases/${item.slug}`}
+      to={`/cases/${item.slug}/`}
       className="card-surface group flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-card/60 transition-colors duration-200 hover:border-white/20"
     >
       <div className={cn("relative overflow-hidden", large ? "aspect-[16/10] md:aspect-[16/8]" : "aspect-[16/10]")}>

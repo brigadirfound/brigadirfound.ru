@@ -248,9 +248,9 @@ function seoPagesAndSitemap(): Plugin {
       write(
         "cases/index.html",
         buildPageHtml(baseHtml, {
-          title: `Кейсы: Telegram-боты, AI-контент, игры, трафик и GetCourse | ${site.brand}`,
+          title: `Кейсы: Telegram-боты, AI-видео, сайты и игры | ${site.brand}`,
           description:
-            "Реальные проекты Макса Бригадира: подписочные Telegram-боты, LLM-ассистент со 103 тестами, AI-Shorts на 428K, креативы для Яндекса и Okko, 5 браузерных игр и GetCourse.",
+            "Проекты Макса Бригадира: Telegram-боты, LLM-ассистент со 103 тестами, AI-Shorts на 428K, креативы для Яндекса и Okko, браузерные игры и GetCourse.",
           url: `${site.url}/cases/`,
           body: renderCasesBody(),
           ld: {
@@ -314,10 +314,11 @@ function seoPagesAndSitemap(): Plugin {
       for (const c of cases) {
         const url = `${site.url}/cases/${c.slug}/`;
         const desc = `${c.summary} ${c.result}`.slice(0, 160);
+        const fullTitle = `${c.title} | ${site.brand}`;
         write(
           `cases/${c.slug}/index.html`,
           buildPageHtml(baseHtml, {
-            title: `${c.title} | ${site.brand}`,
+            title: fullTitle.length <= 65 ? fullTitle : c.title,
             description: desc,
             url,
             body: renderCaseBody(c),

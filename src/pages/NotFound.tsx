@@ -16,7 +16,7 @@ export default function NotFound() {
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <ButtonLink to="/">На главную</ButtonLink>
-          <ButtonLink to="/cases" variant="secondary">
+          <ButtonLink to="/cases/" variant="secondary">
             Смотреть кейсы
           </ButtonLink>
         </div>

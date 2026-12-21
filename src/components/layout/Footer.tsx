@@ -27,7 +27,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-3 text-sm">
             {serviceLandings.map((srv) => (
               <li key={srv.slug}>
-                <Link to={`/services/${srv.slug}`} className="text-muted-foreground transition-colors hover:text-foreground">
+                <Link to={`/services/${srv.slug}/`} className="text-muted-foreground transition-colors hover:text-foreground">
                   {srv.title}
                 </Link>
               </li>

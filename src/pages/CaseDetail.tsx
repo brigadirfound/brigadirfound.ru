@@ -30,7 +30,7 @@ export default function CaseDetail() {
       <article className="container-page pt-[calc(var(--header-h)+2.5rem)] sm:pt-[calc(var(--header-h)+4rem)]">
         <Reveal>
           <Link
-            to="/cases"
+            to="/cases/"
             className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-x-0.5" />
@@ -165,7 +165,7 @@ export default function CaseDetail() {
             {relatedService && (
               <Reveal>
                 <Link
-                  to={`/services/${relatedService.slug}`}
+                  to={`/services/${relatedService.slug}/`}
                   className="card-surface group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-card/50 p-5 transition-colors duration-200 hover:border-primary/40"
                 >
                   <div>
@@ -210,7 +210,7 @@ export default function CaseDetail() {
 
         <Reveal className="mt-20">
           <Link
-            to={`/cases/${next.slug}`}
+            to={`/cases/${next.slug}/`}
             className="card-surface group flex flex-col gap-3 rounded-3xl border border-white/10 bg-card/60 p-6 transition-colors duration-200 hover:border-white/25 sm:flex-row sm:items-center sm:justify-between sm:p-8"
           >
             <div>

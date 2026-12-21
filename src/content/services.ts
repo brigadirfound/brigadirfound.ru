@@ -67,7 +67,7 @@ export const serviceLandings: ServiceLanding[] = [
     serviceId: "dev",
     eyebrow: "Услуга · Боты и LLM",
     title: "Разработка Telegram-ботов и LLM-автоматизации на заказ",
-    seoTitle: "Разработка Telegram-ботов и LLM-автоматизации на заказ | Макс Бригадир",
+    seoTitle: "Разработка Telegram-ботов и AI на заказ | Макс Бригадир",
     seoDescription:
       "Разработка Telegram-ботов с оплатами, подписками, AI-ассистентами, автопостингом и парсингом на Python и Node.js. Автотесты, деплой на сервер, от 15 000 ₽.",
     price: "от 15 000 ₽",
@@ -111,7 +111,7 @@ export const serviceLandings: ServiceLanding[] = [
     serviceId: "dev",
     eyebrow: "Услуга · Кросспостинг",
     title: "Бот переноса постов из Telegram в MAX под ключ",
-    seoTitle: "Бот переноса постов из Telegram в MAX под ключ с фильтром рекламы | Макс Бригадир",
+    seoTitle: "Бот переноса постов из Telegram в MAX под ключ | Макс Бригадир",
     seoDescription:
       "Автоматический кросспостинг из Telegram-канала в канал MAX: альбомы, HTML-разметка, кнопки-ссылки, пропуск рекламы по erid, защита от дублей и запуск на сервере.",
     price: "от 10 000 ₽",
@@ -155,7 +155,7 @@ export const serviceLandings: ServiceLanding[] = [
     serviceId: "content",
     eyebrow: "Услуга · AI-продакшн",
     title: "AI-видео, рекламные креативы и контент-пайплайны",
-    seoTitle: "AI-видео, креативы и нейросети для рекламы под ключ | Макс Бригадир",
+    seoTitle: "AI-видео и креативы для рекламы под ключ | Макс Бригадир",
     seoDescription:
       "Создание AI-видео без съёмок, рекламных креативов, мемов и пакетных пайплайнов генерации через API и ffmpeg. Опыт с Яндексом, Okko и Shorts на 428K просмотров.",
     price: "от 5 000 ₽",

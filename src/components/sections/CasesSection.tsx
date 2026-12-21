@@ -16,7 +16,7 @@ export default function CasesSection() {
           lead="Продукты, Telegram-боты, AI-видео, игры и онлайн-школы. Часть проектов под NDA, подробности покажу лично."
         />
         <Reveal className="shrink-0">
-          <ButtonLink to="/cases" variant="secondary" size="md">
+          <ButtonLink to="/cases/" variant="secondary" size="md">
             Все кейсы · {cases.length}
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </ButtonLink>

@@ -96,7 +96,7 @@ function ServiceCard({ service, featured }: { service: (typeof services)[number]
           {service.pages.map((page) => (
             <Link
               key={page.slug}
-              to={`/services/${page.slug}`}
+              to={`/services/${page.slug}/`}
               className="group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-foreground/85 transition-colors duration-150 hover:border-primary/40 hover:text-primary active:scale-[0.97]"
             >
               {page.label}

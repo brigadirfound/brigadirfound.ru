@@ -143,7 +143,7 @@ export default function ServiceDetail() {
             {otherServices.map((other) => (
               <Link
                 key={other.slug}
-                to={`/services/${other.slug}`}
+                to={`/services/${other.slug}/`}
                 className="card-surface group rounded-2xl border border-white/[0.08] bg-card/60 p-5 transition-colors duration-200 hover:border-white/25"
               >
                 <p className="font-mono text-xs text-primary">{other.price}</p>

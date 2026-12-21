@@ -86,7 +86,7 @@ export const serviceLandings: ServiceLanding[] = [
       "Развёртывание на Linux-сервере (systemd, бэкапы, алерты об ошибках) и передача кода",
     ],
     stack: ["Python", "Node.js", "grammY", "Telegram Bot API", "SQLite", "LLM API / Tool Calling", "Groq Whisper", "Linux / systemd"],
-    caseSlugs: ["subscription-platform", "telegram-assistant", "ai-publisher", "tg-max-bot", "data-automation"],
+    caseSlugs: ["creator-scout-agent", "subscription-platform", "telegram-assistant", "ai-publisher", "tg-max-bot", "data-automation"],
     faq: [
       {
         q: "Что происходит, если нейросеть временно недоступна или отвечает с ошибкой?",

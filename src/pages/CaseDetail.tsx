@@ -114,6 +114,24 @@ export default function CaseDetail() {
               <p className="mt-4 text-pretty text-lg leading-relaxed text-foreground/90">{item.result}</p>
             </Reveal>
 
+            {item.gallery && item.gallery.length > 0 && (
+              <Reveal>
+                <h2 className="eyebrow">Скриншоты и проверки</h2>
+                <div className="mt-5 grid gap-4">
+                  {item.gallery.map((src, idx) => (
+                    <div key={src} className="overflow-hidden rounded-2xl border border-white/10 bg-card/50">
+                      <img
+                        src={src}
+                        alt={`${item.title} - скриншот ${idx + 1}`}
+                        loading="lazy"
+                        className="w-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            )}
+
             {item.brands && (
               <Reveal>
                 <h2 className="eyebrow">Бренды</h2>

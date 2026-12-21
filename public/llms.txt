@@ -17,6 +17,7 @@
 
 ## Ключевые кейсы
 
+- [Creator Scout Agent: автономный AI-агент поиска и аудита блогеров (Python stdlib, SQLite, 5/5 evals)](https://brigadirfound.ru/cases/creator-scout-agent/)
 - [AI-Shorts «Юмор ФМ»: 428 585 просмотров за 28 дней](https://brigadirfound.ru/cases/ai-shorts/)
 - [AI-видеопродакшн без съёмок под ключ](https://brigadirfound.ru/cases/ai-video-production/)
 - [Креативы и мемы для Яндекса, Okko, Mamba и «Пяти Озёр»](https://brigadirfound.ru/cases/brand-creatives/)

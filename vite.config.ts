@@ -122,6 +122,14 @@ function renderServiceBody(s: ServiceLanding): string {
     .map((x) => `<li><a href="/services/${esc(x.slug)}/">${esc(x.title)} (${esc(x.price)})</a></li>`)
     .join("");
 
+  const tiersHtml = s.pricingTiers?.length
+    ? `<h2>Форматы и ориентиры по стоимости</h2><table><thead><tr><th>Формат</th><th>Стоимость</th><th>Срок</th><th>Что входит</th></tr></thead><tbody>${s.pricingTiers
+        .map(
+          (t) =>
+            `<tr><td>${esc(t.name)}</td><td>${esc(t.price)}</td><td>${esc(t.timeline)}</td><td>${esc(t.scope)}</td></tr>`,
+        )
+        .join("")}</tbody></table>`
+    : "";
   return `<main>
 <nav><a href="/">Главная</a> / <a href="/#services">Услуги</a> / <span>${esc(s.title)}</span></nav>
 <article>
@@ -130,6 +138,7 @@ function renderServiceBody(s: ServiceLanding): string {
 <p>${esc(s.lead)}</p>
 <h2>Кому подойдёт</h2><ul>${idealHtml}</ul>
 <h2>Что входит в работу</h2><ul>${delivHtml}</ul>
+${tiersHtml}
 <h2>Стек и инструменты</h2><p>${esc(s.stack.join(", "))}</p>
 <h2>Релевантные кейсы</h2><ul>${relCases}</ul>
 <h2>Частые вопросы</h2>${faqHtml}
@@ -322,7 +331,8 @@ function seoPagesAndSitemap(): Plugin {
 
       for (const c of cases) {
         const url = `${site.url}/cases/${c.slug}/`;
-        const desc = `${c.summary} ${c.result}`.slice(0, 160);
+        const rawDesc = c.seoDescription ?? `${c.summary} ${c.result}`;
+        const desc = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 157).replace(/\s+\S*$/, "") + "...";
         const fullTitle = `${c.title} | ${site.brand}`;
         write(
           `cases/${c.slug}/index.html`,

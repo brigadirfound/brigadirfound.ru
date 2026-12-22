@@ -85,6 +85,27 @@ export default function ServiceDetail() {
           </Reveal>
         </div>
 
+        {item.pricingTiers && item.pricingTiers.length > 0 && (
+          <Reveal className="mt-14">
+            <h2 className="eyebrow text-primary">Форматы и ориентиры по стоимости</h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {item.pricingTiers.map((tier) => (
+                <div
+                  key={tier.name}
+                  className="card-surface rounded-2xl border border-white/[0.08] bg-card/60 p-6"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-lg font-semibold">{tier.name}</h3>
+                    <span className="font-mono text-sm text-primary">{tier.price}</span>
+                  </div>
+                  <p className="mt-2 font-mono text-xs text-muted-foreground">Срок: {tier.timeline}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-foreground/80">{tier.scope}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        )}
+
         <Reveal className="mt-12">
           <h2 className="eyebrow">Стек и инструменты</h2>
           <ul className="mt-5 flex flex-wrap gap-2">

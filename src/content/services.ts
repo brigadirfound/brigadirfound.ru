@@ -13,6 +13,7 @@ export interface ServiceLanding {
   idealFor: string[];
   deliverables: string[];
   stack: string[];
+  pricingTiers?: { name: string; price: string; timeline: string; scope: string }[];
   caseSlugs: string[];
   faq: { q: string; a: string }[];
 }
@@ -67,9 +68,9 @@ export const serviceLandings: ServiceLanding[] = [
     serviceId: "dev",
     eyebrow: "Услуга · Боты и LLM",
     title: "Разработка Telegram-ботов и LLM-автоматизации на заказ",
-    seoTitle: "Разработка Telegram-ботов и AI на заказ | Макс Бригадир",
+    seoTitle: "Telegram-боты на заказ с оплатами и AI | Макс Бригадир",
     seoDescription:
-      "Разработка Telegram-ботов с оплатами, подписками, AI-ассистентами, автопостингом и парсингом на Python и Node.js. Автотесты, деплой на сервер, от 15 000 ₽.",
+      "Разработка и заказ Telegram-ботов с оплатами, подписками, AI-ассистентами и парсингом на Python и Node.js. Автотесты, деплой на сервер, от 15 000 ₽.",
     price: "от 15 000 ₽",
     timeline: "от 3 до 14 дней",
     lead: "Собираю Telegram-ботов и LLM-системы под реальную нагрузку: подписочные сервисы с оплатами и рефералкой, AI-ассистенты с tool calling, автопостинг для каналов, кросспостинг в MAX и парсеры данных.",
@@ -86,8 +87,22 @@ export const serviceLandings: ServiceLanding[] = [
       "Развёртывание на Linux-сервере (systemd, бэкапы, алерты об ошибках) и передача кода",
     ],
     stack: ["Python", "Node.js", "grammY", "Telegram Bot API", "SQLite", "LLM API / Tool Calling", "Groq Whisper", "Linux / systemd"],
+    pricingTiers: [
+      { name: "Бот для заявок или кросспостинга", price: "от 10 000 ₽", timeline: "1-5 дней", scope: "Сценарии, уведомления админу, перенос постов, запуск на сервере" },
+      { name: "Бот с оплатами и подписками", price: "от 25 000 ₽", timeline: "5-10 дней", scope: "Триал, тарифы, вебхуки оплат, рефералка, сквозной трекинг рекламы" },
+      { name: "LLM-агент или AI-ассистент", price: "от 30 000 ₽", timeline: "7-14 дней", scope: "Tool calling, голос (Whisper), fallback-цепочка моделей, авто-эвалы" },
+      { name: "Доработка или перенос бота", price: "от 5 000 ₽", timeline: "1-3 дня", scope: "Аудит чужого кода, фикс багов, автотесты, переезд на новый сервер" },
+    ],
     caseSlugs: ["creator-scout-agent", "subscription-platform", "telegram-assistant", "ai-publisher", "tg-max-bot", "data-automation"],
     faq: [
+      {
+        q: "Как заказать Telegram-бота и что нужно для старта?",
+        a: "Достаточно коротко описать задачу в Telegram @brigadirfound: что должен делать бот и какая главная цель. Я уточню детали, зафиксирую цену и сроки до старта, и покажу рабочий прототип по этапам.",
+      },
+      {
+        q: "Можно ли сделать чат-бота для заявок и продаж без абонентской платы?",
+        a: "Да. Бот пишется на Python или Node.js и разворачивается на вашем сервере. Вы один раз оплачиваете разработку, без комиссий конструкторов за число подписчиков.",
+      },
       {
         q: "Что происходит, если нейросеть временно недоступна или отвечает с ошибкой?",
         a: "Я отделяю критичную бизнес-логику (оплаты, напоминания, доступы) от LLM и закладываю цепочку запасных моделей и провайдеров. Бот не падает молча и корректно обрабатывает сбои.",

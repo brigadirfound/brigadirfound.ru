@@ -13,7 +13,7 @@ import NotFound from "@/pages/NotFound";
 export default function CaseDetail() {
   const { slug = "" } = useParams();
   const item = getCase(slug);
-  usePageMeta(item?.title ?? "Кейс не найден", item?.summary);
+  usePageMeta(item?.title ?? "Кейс не найден", item?.seoDescription ?? item?.summary);
 
   if (!item) return <NotFound />;
 

@@ -18,6 +18,7 @@
 ## Ключевые кейсы
 
 - [Creator Scout Agent: автономный AI-агент поиска и аудита блогеров (Python stdlib, SQLite, 5/5 evals)](https://brigadirfound.ru/cases/creator-scout-agent/)
+- [Open-source сетевые утилиты и разгон Linux TCP BBR (58 -> 226 Мбит/с, mtproto-faketls-tools в awesome-telegram)](https://brigadirfound.ru/cases/network-open-source/)
 - [AI-Shorts «Юмор ФМ»: 428 585 просмотров за 28 дней](https://brigadirfound.ru/cases/ai-shorts/)
 - [AI-видеопродакшн без съёмок под ключ](https://brigadirfound.ru/cases/ai-video-production/)
 - [Креативы и мемы для Яндекса, Okko, Mamba и «Пяти Озёр»](https://brigadirfound.ru/cases/brand-creatives/)

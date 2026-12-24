@@ -95,6 +95,34 @@ export const cases: CaseStudy[] = [
     link: { href: "https://github.com/brigadirfound/creator-scout-agent", label: "Открыть код на GitHub" },
   },
   {
+    slug: "network-open-source",
+    title: "Open-source утилиты и разгон Linux TCP BBR (58→226 Мбит/с)",
+    category: "dev",
+    period: "2026",
+    role: "Автор и инженер",
+    summary:
+      "Два бесплатных MIT-инструмента без зависимостей (mtproto-faketls-tools в awesome-telegram и happ-routing-presets с живой аудиторией) плюс реальный тюнинг ядра Linux BBR с ростом отдачи почти в 4 раза.",
+    seoDescription:
+      "Open-source утилиты под MIT: mtproto-faketls-tools (в awesome-telegram), happ-routing-presets и тюнинг Linux TCP BBR с ростом отдачи с 58 до 226 Мбит/с.",
+    tags: ["Open Source", "Linux / BBR", "JavaScript", "Сети"],
+    stack: ["JavaScript (0 зависимостей)", "Web Crypto API", "Node.js test", "Linux sysctl", "TCP BBR + fq", "GitHub"],
+    serviceSlug: "telegram-bots",
+    cover: { motif: "network", hue: 150, label: "58->226", caption: "Мбит/с · MIT Open Source" },
+    image: "/cases/network-open-source/cover.png",
+    gallery: ["/cases/network-open-source/routing.png"],
+    metric: { value: "58 -> 226 Мбит/с", label: "рост отдачи Linux-сервера (BBR + fq) · 9 100+ просмотров тех-постов" },
+    task: "Сделать прозрачные, проверяемые в браузере (0 сетевых запросов на сервер) сетевые утилиты с открытым кодом под лицензией MIT и разобраться, почему гигабитные каналы упираются в ~60 Мбит/с на стандартных настройках ядра Linux.",
+    done: [
+      "Написал mtproto-faketls-tools: zero-dependency JS-библиотеку для генерации и локального разбора ключей 0xee FakeTLS (SNI, hex/base64url, tg://proxy) с 3/3 тестов на node:test. Репозиторий принят в официальный каталог kalanakt/awesome-telegram (PR #261 merged)",
+      "Собрал happ-routing-presets: открытые пресеты российских доменов (банки, СБП, маркетплейсы, локальные CDN) и сборщик профилей раздельной маршрутизации без сторонних зависимостей",
+      "Настроил ядро Linux на продакшен-сервере (/etc/sysctl.d: BBR + fq, буферы 16 МБ / 1 МБ, tcp_fastopen=3, tcp_mtu_probing=1, tcp_slow_start_after_idle=0): реальная отдача 4x10 МБ выросла с 58.0 до 226.5 Мбит/с за 1.48 с",
+      "Опубликовал серию открытых технических разборов на Пикабу и Dev.to (EN), получив живую обратную связь, сохранения, органические переходы на GitHub и первую звезду репозитория",
+    ],
+    result:
+      "3 статьи на Пикабу суммарно собрали 9 114 просмотров и 16 сохранений, mtproto-faketls-tools официально включён в awesome-telegram, happ-routing-presets получил 1 star и десятки клонов на GitHub, а разгон BBR подтверждён живыми замерами в 3.9 раза.",
+    link: { href: "https://github.com/brigadirfound/mtproto-faketls-tools", label: "Открыть mtproto-faketls-tools" },
+  },
+  {
     slug: "ai-shorts",
     title: "AI-Shorts «Юмор ФМ»: 428 тыс. просмотров за 28 дней",
     category: "content",

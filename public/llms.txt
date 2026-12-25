@@ -18,11 +18,11 @@
 ## Ключевые кейсы
 
 - [Creator Scout Agent: автономный AI-агент поиска и аудита блогеров (Python stdlib, SQLite, 5/5 evals)](https://brigadirfound.ru/cases/creator-scout-agent/)
-- [Open-source сетевые утилиты и разгон Linux TCP BBR (58 -> 226 Мбит/с, mtproto-faketls-tools в awesome-telegram)](https://brigadirfound.ru/cases/network-open-source/)
+- [Open-source сетевые утилиты, веб-проверялка маршрутов и разгон Linux TCP BBR (58 -> 226 Мбит/с, mtproto-faketls-tools в awesome-telegram)](https://brigadirfound.ru/cases/network-open-source/)
 - [AI-Shorts «Юмор ФМ»: 428 585 просмотров за 28 дней](https://brigadirfound.ru/cases/ai-shorts/)
 - [AI-видеопродакшн без съёмок под ключ](https://brigadirfound.ru/cases/ai-video-production/)
 - [Креативы и мемы для Яндекса, Okko, Mamba и «Пяти Озёр»](https://brigadirfound.ru/cases/brand-creatives/)
 - [Личный AI-ассистент в Telegram (103 автотеста)](https://brigadirfound.ru/cases/telegram-assistant/)
-- [Подписочный Telegram-сервис: биллинг, трекинг и 8 серверов (DNS авто-фейловер TTL=60, 224 автотеста)](https://brigadirfound.ru/cases/subscription-platform/)
+- [Подписочный Telegram-сервис: биллинг, трекинг и 8 серверов (DNS авто-фейловер TTL=60 за 8 секунд, 224 автотеста)](https://brigadirfound.ru/cases/subscription-platform/)
 - [Бот переноса постов Telegram -> MAX (47 автотестов)](https://brigadirfound.ru/cases/tg-max-bot/)
 - [5 браузерных и 3D-игр с AI](https://brigadirfound.ru/cases/browser-games/)

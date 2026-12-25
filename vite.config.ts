@@ -155,6 +155,7 @@ function buildPageHtml(
     url: string;
     body: string;
     ld: unknown;
+    image?: string;
     noindex?: boolean;
   },
 ): string {
@@ -184,6 +185,17 @@ function buildPageHtml(
     /<meta\s+name="twitter:description"[\s\S]*?\/>/,
     `<meta name="twitter:description" content="${esc(opts.description)}" />`,
   );
+  if (opts.image) {
+    const absImg = opts.image.startsWith("http") ? opts.image : `${site.url}${opts.image}`;
+    html = html.replace(
+      /<meta\s+property="og:image"[\s\S]*?\/>/,
+      `<meta property="og:image" content="${esc(absImg)}" />`,
+    );
+    html = html.replace(
+      /<meta\s+name="twitter:image"[\s\S]*?\/>/,
+      `<meta name="twitter:image" content="${esc(absImg)}" />`,
+    );
+  }
   const extraHead = [
     opts.noindex ? '<meta name="robots" content="noindex,follow" />' : `<link rel="canonical" href="${esc(opts.url)}" />`,
     jsonLd(opts.ld),
@@ -334,12 +346,14 @@ function seoPagesAndSitemap(): Plugin {
         const rawDesc = c.seoDescription ?? `${c.summary} ${c.result}`;
         const desc = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 157).replace(/\s+\S*$/, "") + "...";
         const fullTitle = `${c.title} | ${site.brand}`;
+        const pageTitle = c.seoTitle ?? (fullTitle.length <= 65 ? fullTitle : c.title);
         write(
           `cases/${c.slug}/index.html`,
           buildPageHtml(baseHtml, {
-            title: fullTitle.length <= 65 ? fullTitle : c.title,
+            title: pageTitle,
             description: desc,
             url,
+            image: c.image,
             body: renderCaseBody(c),
             ld: {
               "@context": "https://schema.org",

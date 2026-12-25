@@ -16,6 +16,7 @@ export interface CaseStudy {
   /** Обложка рисуется кодом; можно заменить картинкой через `image`. */
   cover: { motif: CaseMotif; hue: number; label?: string; caption?: string };
   image?: string;
+  seoTitle?: string;
   seoDescription?: string;
   metric?: { value: string; label: string };
   brands?: string[];
@@ -52,7 +53,7 @@ export const cases: CaseStudy[] = [
     done: [
       "Спроектировал единое ядро для двух Telegram-ботов: триал, тарифы, продления, приём оплат и реферальная программа",
       "Сделал сквозной трекинг рекламных ссылок по воронке: переходы -> триалы -> оплаты -> выручка по каждому автору и источнику",
-      "Поднял веб-админку и распределённую инфраструктуру на 8 серверах в 7 странах у 2 независимых провайдеров с тройным мониторингом и автономным DNS авто-фейловером (Hostinger API, TTL=60, единые порты, авто-откат DNS при сбое применения и алерт потери РФ-точки)",
+      "Поднял веб-админку и распределённую инфраструктуру на 8 серверах в 7 странах у 2 независимых провайдеров с тройным мониторингом и автономным DNS авто-фейловером (Hostinger API, TTL=60, единые порты iptables DNAT+SNAT, переключение 7 узлов за 8 секунд без обновления клиентских профилей, авто-откат DNS и алерт потери РФ-точки)",
       "Настроил 224 автотеста (193 на ядро и 31 на фейловер и мониторинг), резервные копии SQLite, 24/7 утреннюю сводку в Telegram напрямую с сервера и деплой с автооткатом",
       "Организовал клиентскую и техническую документацию, SEO-сайты с локальными утилитами и автоматическую поддержку в боте",
     ],
@@ -108,19 +109,19 @@ export const cases: CaseStudy[] = [
     stack: ["JavaScript (0 зависимостей)", "Web Crypto API", "Node.js test", "Linux sysctl", "TCP BBR + fq", "GitHub"],
     serviceSlug: "telegram-bots",
     cover: { motif: "network", hue: 150, label: "58->226", caption: "Мбит/с · MIT Open Source" },
-    image: "/cases/network-open-source/cover.png",
-    gallery: ["/cases/network-open-source/routing.png"],
-    metric: { value: "58 -> 226 Мбит/с", label: "рост отдачи Linux-сервера (BBR + fq) · 9 100+ просмотров тех-постов" },
+    image: "/cases/network-open-source/cover.webp",
+    gallery: ["/cases/network-open-source/routing.webp"],
+    metric: { value: "58 -> 226 Мбит/с", label: "рост отдачи Linux-сервера (BBR + fq) · 11 600+ просмотров тех-постов" },
     task: "Сделать прозрачные, проверяемые в браузере (0 сетевых запросов на сервер) сетевые утилиты с открытым кодом под лицензией MIT и разобраться, почему гигабитные каналы упираются в ~60 Мбит/с на стандартных настройках ядра Linux.",
     done: [
       "Написал mtproto-faketls-tools: zero-dependency JS-библиотеку для генерации и локального разбора ключей 0xee FakeTLS (SNI, hex/base64url, tg://proxy) с 3/3 тестов на node:test. Репозиторий принят в официальный каталог kalanakt/awesome-telegram (PR #261 merged)",
-      "Собрал happ-routing-presets: открытые пресеты российских доменов (банки, СБП, маркетплейсы, локальные CDN) и сборщик профилей раздельной маршрутизации без сторонних зависимостей",
+      "Собрал happ-routing-presets: открытые пресеты российских доменов (банки, СБП, маркетплейсы, локальные CDN) + офлайн веб-проверялку маршрутов и генератор профилей на GitHub Pages (https://brigadirfound.github.io/happ-routing-presets/)",
       "Настроил ядро Linux на продакшен-сервере (/etc/sysctl.d: BBR + fq, буферы 16 МБ / 1 МБ, tcp_fastopen=3, tcp_mtu_probing=1, tcp_slow_start_after_idle=0): реальная отдача 4x10 МБ выросла с 58.0 до 226.5 Мбит/с за 1.48 с",
-      "Опубликовал серию открытых технических разборов на Пикабу и Dev.to (EN), получив живую обратную связь, сохранения, органические переходы на GitHub и первую звезду репозитория",
+      "Опубликовал серию открытых технических разборов на Пикабу, Хабре и Dev.to (EN), получив живую обратную связь, сохранения, органические переходы на GitHub и первую звезду репозитория",
     ],
     result:
-      "3 статьи на Пикабу суммарно собрали 9 114 просмотров и 16 сохранений, mtproto-faketls-tools официально включён в awesome-telegram, happ-routing-presets получил 1 star и десятки клонов на GitHub, а разгон BBR подтверждён живыми замерами в 3.9 раза.",
-    link: { href: "https://github.com/brigadirfound/mtproto-faketls-tools", label: "Открыть mtproto-faketls-tools" },
+      "Серия тех-постов на Пикабу собрала 11 600+ просмотров и 18 сохранений, mtproto-faketls-tools официально включён в awesome-telegram, happ-routing-presets получил звезду, живое веб-демо на GitHub Pages и 100+ клонов по репозиториям, а разгон BBR подтверждён замерами в 3.9 раза.",
+    link: { href: "https://brigadirfound.github.io/happ-routing-presets/", label: "Открыть живую проверялку маршрутов" },
   },
   {
     slug: "ai-shorts",
@@ -234,6 +235,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "influence-growth",
     title: "Performance-закупка у блогеров в TikTok и Shorts + аутрич крипто-KOL",
+    seoTitle: "Закупка рекламы у блогеров TikTok и Shorts + KOL | Бригадир",
     category: "growth",
     period: "2026",
     role: "Influence / Affiliate менеджер",
@@ -280,6 +282,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "tg-max-bot",
     title: "Бот переноса постов Telegram -> MAX с фильтром рекламы и 47 тестами",
+    seoTitle: "Бот кросспостинга Telegram -> MAX (47 тестов) | Бригадир",
     category: "dev",
     period: "2026",
     role: "Разработчик",

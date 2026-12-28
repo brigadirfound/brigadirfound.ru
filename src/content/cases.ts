@@ -92,7 +92,7 @@ export const cases: CaseStudy[] = [
       "Настроил 5 сценариев авто-эвалов (evals/run_evals.py, 5/5 PASS) и 11 юнит/HTTP-тестов в GitHub Actions CI, открыл репозиторий под лицензией MIT",
     ],
     result:
-      "На реальном --live прогоне без платных API агент за ~2 минуты проверил 80 живых каналов, автоматически отправил 10 накрученных/мёртвых в SQLite blocklist, отобрал 31 целевой канал и вытащил 12 прямых контактов для аутрича (6 Telegram + 6 email). Код и CI открыты на GitHub.",
+      "На реальном --live прогоне без платных API агент за ~2 минуты проверил 80 живых каналов, автоматически отправил 10 накрученных/мёртвых в SQLite blocklist, отобрал 31 целевой канал и вытащил 12 прямых контактов для аутрича (6 Telegram + 6 email). Код и CI открыты на GitHub, проект принят в каталог kalanakt/awesome-telegram (PR #283 merged).",
     link: { href: "https://github.com/brigadirfound/creator-scout-agent", label: "Открыть код на GitHub" },
   },
   {
@@ -102,25 +102,25 @@ export const cases: CaseStudy[] = [
     period: "2026",
     role: "Автор и инженер",
     summary:
-      "Два бесплатных MIT-инструмента без зависимостей (mtproto-faketls-tools в awesome-telegram и happ-routing-presets с живой аудиторией) плюс реальный тюнинг ядра Linux BBR с ростом отдачи почти в 4 раза.",
+      "Три бесплатных MIT-инструмента без зависимостей (mtproto-faketls-tools v1.1.0 в awesome-telegram, happ-routing-presets v1.1.0 и net-path-probe v1.0.0) плюс реальный тюнинг ядра Linux BBR с ростом отдачи почти в 4 раза.",
     seoDescription:
-      "Open-source утилиты под MIT: mtproto-faketls-tools (в awesome-telegram), happ-routing-presets и тюнинг Linux TCP BBR с ростом отдачи с 58 до 226 Мбит/с.",
-    tags: ["Open Source", "Linux / BBR", "JavaScript", "Сети"],
-    stack: ["JavaScript (0 зависимостей)", "Web Crypto API", "Node.js test", "Linux sysctl", "TCP BBR + fq", "GitHub"],
+      "Open-source утилиты под MIT: mtproto-faketls-tools (awesome-telegram), happ-routing-presets, net-path-probe и тюнинг Linux TCP BBR (58 -> 226 Мбит/с).",
+    tags: ["Open Source", "Linux / BBR", "JavaScript", "Python", "Сети"],
+    stack: ["JavaScript (0 зависимостей)", "Python 3.10+ stdlib", "Web Crypto API", "Node.js test", "Linux sysctl", "TCP BBR + fq", "GitHub"],
     serviceSlug: "telegram-bots",
     cover: { motif: "network", hue: 150, label: "58->226", caption: "Мбит/с · MIT Open Source" },
     image: "/cases/network-open-source/cover.webp",
     gallery: ["/cases/network-open-source/routing.webp"],
-    metric: { value: "58 -> 226 Мбит/с", label: "рост отдачи Linux-сервера (BBR + fq) · 11 600+ просмотров тех-постов" },
-    task: "Сделать прозрачные, проверяемые в браузере (0 сетевых запросов на сервер) сетевые утилиты с открытым кодом под лицензией MIT и разобраться, почему гигабитные каналы упираются в ~60 Мбит/с на стандартных настройках ядра Linux.",
+    metric: { value: "58 -> 226 Мбит/с", label: "рост отдачи Linux-сервера (BBR + fq) · 13 500+ просмотров тех-постов" },
+    task: "Сделать прозрачные сетевые утилиты без внешних зависимостей под лицензией MIT и разобраться, почему гигабитные каналы упираются в ~60 Мбит/с на стандартных настройках ядра Linux.",
     done: [
-      "Написал mtproto-faketls-tools: zero-dependency JS-библиотеку для генерации и локального разбора ключей 0xee FakeTLS (SNI, hex/base64url, tg://proxy) с 3/3 тестов на node:test. Репозиторий принят в официальный каталог kalanakt/awesome-telegram (PR #261 merged)",
-      "Собрал happ-routing-presets: открытые пресеты российских доменов (банки, СБП, маркетплейсы, локальные CDN) + офлайн веб-проверялку маршрутов и генератор профилей на GitHub Pages (https://brigadirfound.github.io/happ-routing-presets/)",
+      "Написал mtproto-faketls-tools v1.1.0: zero-dependency JS-библиотеку и CLI-проверку ключей 0xee FakeTLS (SNI, hex/base64url, tg://proxy, живая проверка HMAC-SHA256) с 6/6 тестов и GitHub Actions CI. Репозиторий принят в каталог kalanakt/awesome-telegram (PR #261 merged)",
+      "Собрал happ-routing-presets v1.1.0: открытые пресеты российских доменов (банки, СБП, маркетплейсы, локальные CDN) + офлайн веб-проверялку и мульти-форматный экспорт (Happ, sing-box, Xray, Clash) на GitHub Pages",
+      "Выпустил net-path-probe v1.0.0: zero-dependency Python CLI для многопротокольной диагностики пути в одной команде (UDP DNS, ICMP, TCP+TLS 1.3, QUIC/UDP и Path MTU) с автотестами и кроссплатформенным CI",
       "Настроил ядро Linux на продакшен-сервере (/etc/sysctl.d: BBR + fq, буферы 16 МБ / 1 МБ, tcp_fastopen=3, tcp_mtu_probing=1, tcp_slow_start_after_idle=0): реальная отдача 4x10 МБ выросла с 58.0 до 226.5 Мбит/с за 1.48 с",
-      "Опубликовал серию открытых технических разборов на Пикабу, Хабре и Dev.to (EN), получив живую обратную связь, сохранения, органические переходы на GitHub и первую звезду репозитория",
     ],
     result:
-      "Серия тех-постов на Пикабу собрала 11 600+ просмотров и 18 сохранений, mtproto-faketls-tools официально включён в awesome-telegram, happ-routing-presets получил звезду, живое веб-демо на GitHub Pages и 100+ клонов по репозиториям, а разгон BBR подтверждён замерами в 3.9 раза.",
+      "Серия тех-постов на Пикабу собрала 13 500+ просмотров и 21 сохранение, два инструмента официально приняты в awesome-telegram, happ-routing-presets получил живое веб-демо на GitHub Pages и 100+ клонов по репозиториям, а разгон BBR подтверждён замерами в 3.9 раза.",
     link: { href: "https://brigadirfound.github.io/happ-routing-presets/", label: "Открыть живую проверялку маршрутов" },
   },
   {

@@ -7,6 +7,7 @@ import Cases from "./pages/Cases";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import ServiceDetail from "./pages/ServiceDetail";
+import TelegramCircleTool from "./pages/TelegramCircleTool";
 
 const App = () => (
   <LazyMotion features={domAnimation} strict>
@@ -19,6 +20,7 @@ const App = () => (
             <Route path="/cases" element={<Cases />} />
             <Route path="/cases/:slug" element={<CaseDetail />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
+            <Route path="/tools/telegram-circle" element={<TelegramCircleTool />} />
             {/* Старые адреса */}
             <Route path="/skills" element={<Navigate to="/#about" replace />} />
             <Route path="/contact" element={<Navigate to="/#contact" replace />} />

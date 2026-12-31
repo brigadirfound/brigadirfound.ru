@@ -381,6 +381,30 @@ function seoPagesAndSitemap(): Plugin {
       }
 
       write(
+        "tools/telegram-circle/index.html",
+        buildPageHtml(baseHtml, {
+          title: `Сделать кружок для Telegram и MP3 в голосовое онлайн (640×640 + таймкод) | ${site.brand}`,
+          description:
+            "Бесплатный локальный предпросмотр кружка Telegram 640×640 и подбор таймкода 0:45-1:30 в браузере (0 загрузок на сервер). Конвертация до 150 МБ в @mp3_for_voice_bot.",
+          url: `${site.url}/tools/telegram-circle/`,
+          body: `<main><nav><a href="/">Главная</a> / <a href="/cases/mp3-to-voice-bot/">@mp3_for_voice_bot</a> / <span>Кружок для Telegram онлайн</span></nav><h1>Сделать кружок для Telegram и MP3 в голосовое онлайн</h1><p>Локальный предпросмотр квадратного кропа 640×640 и подбор таймкода (например 0:45-1:30) прямо в браузере без загрузки файла на сервер. Готовая конвертация файлов до 150 МБ в бесплатном боте <a href="https://t.me/mp3_for_voice_bot">@mp3_for_voice_bot</a>: MP3/WAV/FLAC в голосовое с живой волной, видео MP4/MOV в кружок 640×640, голосовое в MP3 и кружок в MP4.</p></main>`,
+          ld: {
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebApplication",
+                name: "Предпросмотр кружка Telegram 640×640 и подбор таймкода",
+                url: `${site.url}/tools/telegram-circle/`,
+                applicationCategory: "MultimediaApplication",
+                operatingSystem: "Any",
+                offers: { "@type": "Offer", price: "0", priceCurrency: "RUB" },
+              },
+            ],
+          },
+        }),
+      );
+
+      write(
         "404.html",
         buildPageHtml(baseHtml, {
           title: `Страница не найдена | ${site.brand}`,
@@ -395,6 +419,7 @@ function seoPagesAndSitemap(): Plugin {
       const paths = [
         "/",
         "/cases/",
+        "/tools/telegram-circle/",
         ...serviceLandings.map((item) => `/services/${item.slug}/`),
         ...cases.map((item) => `/cases/${item.slug}/`),
       ];

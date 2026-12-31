@@ -82,6 +82,19 @@ function renderCaseBody(c: CaseStudy): string {
   const brandsHtml = c.brands?.length ? `<p>Бренды: ${esc(c.brands.join(", "))}.</p>` : "";
   const metricHtml = c.metric ? `<p><strong>${esc(c.metric.value)}</strong>: ${esc(c.metric.label)}</p>` : "";
   const stackHtml = c.stack?.length ? `<p>Стек: ${esc(c.stack.join(", "))}.</p>` : "";
+  const tiersHtml = c.pricingTiers?.length
+    ? `<h2>Форматы и ориентиры по стоимости</h2><table><thead><tr><th>Формат</th><th>Стоимость</th><th>Срок</th><th>Что входит</th></tr></thead><tbody>${c.pricingTiers
+        .map(
+          (t) =>
+            `<tr><td>${esc(t.name)}</td><td>${esc(t.price)}</td><td>${esc(t.timeline)}</td><td>${esc(t.scope)}</td></tr>`,
+        )
+        .join("")}</tbody></table>`
+    : "";
+  const faqHtml = c.faq?.length
+    ? `<h2>Частые вопросы</h2>${c.faq
+        .map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`)
+        .join("")}`
+    : "";
   const serviceHtml = c.serviceSlug
     ? `<p>Услуга: <a href="/services/${esc(c.serviceSlug)}/">Подробнее об этом направлении</a></p>`
     : "";
@@ -101,6 +114,8 @@ ${metricHtml}${brandsHtml}${stackHtml}
 <h2>Задача</h2><p>${esc(c.task)}</p>
 <h2>Что сделано</h2><ul>${doneHtml}</ul>
 <h2>Результат</h2><p>${esc(c.result)}</p>
+${tiersHtml}
+${faqHtml}
 ${serviceHtml}
 <p>Теги: ${esc(c.tags.join(", "))}</p>
 </article>
@@ -374,6 +389,18 @@ function seoPagesAndSitemap(): Plugin {
                   author: { "@id": `${site.url}/#person` },
                   inLanguage: "ru-RU",
                 },
+                ...(c.faq?.length
+                  ? [
+                      {
+                        "@type": "FAQPage",
+                        mainEntity: c.faq.map((f) => ({
+                          "@type": "Question",
+                          name: f.q,
+                          acceptedAnswer: { "@type": "Answer", text: f.a },
+                        })),
+                      },
+                    ]
+                  : []),
               ],
             },
           }),

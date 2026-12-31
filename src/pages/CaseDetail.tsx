@@ -180,6 +180,47 @@ export default function CaseDetail() {
               </Reveal>
             )}
 
+            {item.pricingTiers && item.pricingTiers.length > 0 && (
+              <Reveal>
+                <h2 className="eyebrow">Форматы и ориентиры по стоимости</h2>
+                <div className="mt-5 grid gap-3">
+                  {item.pricingTiers.map((tier) => (
+                    <div
+                      key={tier.name}
+                      className="card-surface rounded-2xl border border-white/[0.08] bg-card/50 p-5"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="font-display text-base font-semibold">{tier.name}</p>
+                        <p className="font-mono text-sm font-semibold text-primary">
+                          {tier.price} · {tier.timeline}
+                        </p>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tier.scope}</p>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            )}
+
+            {item.faq && item.faq.length > 0 && (
+              <Reveal>
+                <h2 className="eyebrow">Частые вопросы</h2>
+                <div className="mt-5 space-y-3">
+                  {item.faq.map((entry) => (
+                    <details
+                      key={entry.q}
+                      className="card-surface group rounded-2xl border border-white/[0.08] bg-card/50 p-5"
+                    >
+                      <summary className="cursor-pointer list-none font-display text-base font-semibold">
+                        {entry.q}
+                      </summary>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{entry.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </Reveal>
+            )}
+
             {relatedService && (
               <Reveal>
                 <Link

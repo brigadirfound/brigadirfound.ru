@@ -46,6 +46,14 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <Link
+                to="/tools/telegram-circle/"
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Кружок для Telegram (инструмент)
+              </Link>
+            </li>
+            <li>
               <a
                 href={site.gamesUrl}
                 target="_blank"

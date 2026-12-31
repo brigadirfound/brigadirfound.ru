@@ -48,7 +48,7 @@ function renderHomeBody(): string {
     .join("");
 
   return `<main>
-<header><nav><a href="/">${esc(site.brand)}</a> <a href="/cases/">Все кейсы</a> <a href="/services/sites/">Сайты</a> <a href="/services/telegram-bots/">Telegram-боты</a> <a href="/services/ai-content/">AI-контент</a> <a href="/services/getcourse/">GetCourse</a> <a href="${esc(site.telegram.url)}">Telegram ${esc(site.telegram.handle)}</a></nav></header>
+<header><nav><a href="/">${esc(site.brand)}</a> <a href="/cases/">Все кейсы</a> <a href="/tools/telegram-circle/">Кружок для Telegram онлайн</a> <a href="/services/sites/">Сайты</a> <a href="/services/telegram-bots/">Telegram-боты</a> <a href="/services/ai-content/">AI-контент</a> <a href="/services/getcourse/">GetCourse</a> <a href="${esc(site.telegram.url)}">Telegram ${esc(site.telegram.handle)}</a></nav></header>
 <section><h1>${esc(hero.staticLead)} ${esc(hero.titleTail)}</h1><p>${esc(hero.lead)}</p></section>
 <section id="services"><h2>Услуги и цены</h2>${servicesHtml}</section>
 <section id="cases"><h2>Избранные кейсы</h2>${casesHtml}<p><a href="/cases/">Смотреть все ${cases.length} кейсов</a></p></section>

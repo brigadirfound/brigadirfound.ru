@@ -414,7 +414,7 @@ function seoPagesAndSitemap(): Plugin {
           description:
             "Бесплатный локальный предпросмотр кружка Telegram 640×640 и подбор таймкода 0:45-1:30 в браузере (0 загрузок на сервер). Конвертация до 150 МБ в @mp3_for_voice_bot.",
           url: `${site.url}/tools/telegram-circle/`,
-          body: `<main><nav><a href="/">Главная</a> / <a href="/cases/mp3-to-voice-bot/">@mp3_for_voice_bot</a> / <span>Кружок для Telegram онлайн</span></nav><h1>Сделать кружок для Telegram и MP3 в голосовое онлайн</h1><p>Локальный предпросмотр квадратного кропа 640×640 и подбор таймкода (например 0:45-1:30) прямо в браузере без загрузки файла на сервер. Готовая конвертация файлов до 150 МБ в бесплатном боте <a href="https://t.me/mp3_for_voice_bot">@mp3_for_voice_bot</a>: MP3/WAV/FLAC в голосовое с живой волной, видео MP4/MOV в кружок 640×640, голосовое в MP3 и кружок в MP4.</p></main>`,
+          body: `<main><nav><a href="/">Главная</a> / <a href="/cases/mp3-to-voice-bot/">@mp3_for_voice_bot</a> / <span>Кружок для Telegram онлайн</span></nav><h1>Сделать кружок для Telegram и MP3 в голосовое онлайн</h1><p>Локальный предпросмотр квадратного кропа 640×640 и подбор таймкода (например 0:45-1:30) прямо в браузере без загрузки файла на сервер. Готовая конвертация файлов до 150 МБ в бесплатном боте <a href="https://t.me/mp3_for_voice_bot">@mp3_for_voice_bot</a>: MP3/WAV/FLAC в голосовое с живой волной, видео MP4/MOV в кружок 640×640, голосовое в MP3 и кружок в MP4.</p><section><h2>Как сделан этот инструмент и бот</h2><p>Технический разбор архитектуры (aiogram 3, FFmpeg, Local Bot API Server 150 МБ) описан в <a href="/cases/mp3-to-voice-bot/">кейсе @mp3_for_voice_bot</a>. Также доступна <a href="/services/telegram-bots/">разработка Телеграм бота на заказ под ключ</a> и <a href="/cases/ai-video-production/">AI видео под ключ</a>.</p></section></main>`,
           ld: {
             "@context": "https://schema.org",
             "@graph": [
@@ -430,6 +430,32 @@ function seoPagesAndSitemap(): Plugin {
           },
         }),
       );
+
+      const llmMdLines = [
+        `# ${site.brand} - LLM Markdown Sitemap`,
+        "",
+        `Updated: ${day}`,
+        `Origin: ${site.url}/`,
+        `Telegram: ${site.telegram.url} (${site.telegram.handle})`,
+        `GitHub: ${site.github.url}`,
+        "",
+        "## Services",
+        "",
+        ...serviceLandings.map(
+          (s) =>
+            `### ${s.title}\n- URL: ${site.url}/services/${s.slug}/\n- Price: ${s.price} | Timeline: ${s.timeline}\n- Overview: ${s.lead}\n`,
+        ),
+        "## Free Online Tools",
+        "",
+        `### Предпросмотр кружка Telegram 640×640 и подбор таймкода\n- URL: ${site.url}/tools/telegram-circle/\n- Overview: Бесплатный локальный предпросмотр кружка 640×640 и таймкода 0:45-1:30 без загрузки файла на сервер, связка с @mp3_for_voice_bot (до 150 МБ).\n`,
+        "## Case Studies",
+        "",
+        ...cases.map(
+          (c) =>
+            `### ${c.title}\n- URL: ${site.url}/cases/${c.slug}/\n- Summary: ${c.summary}\n- Result: ${c.result}\n`,
+        ),
+      ];
+      write("llm-sitemap.md", llmMdLines.join("\n"));
 
       write(
         "404.html",

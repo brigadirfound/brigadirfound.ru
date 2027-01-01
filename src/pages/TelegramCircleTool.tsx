@@ -343,6 +343,28 @@ export default function TelegramCircleTool() {
           </p>
         </div>
       </section>
+
+      <section className="mt-10 rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+        <h2 className="font-display text-lg font-bold text-white">Как сделан этот инструмент и бот</h2>
+        <p className="mt-2 text-sm leading-relaxed text-white/70">
+          Веб-предпросмотр работает целиком на стороне браузера без загрузки файлов, а серверная часть описана в{" "}
+          <Link to="/cases/mp3-to-voice-bot/" className="text-[#C8FF00] underline-offset-4 hover:underline">
+            техническом кейсе @mp3_for_voice_bot
+          </Link>{" "}
+          (Python, aiogram 3, FFmpeg и Local Bot API Server). Если вам нужна{" "}
+          <Link to="/services/telegram-bots/" className="text-[#C8FF00] underline-offset-4 hover:underline">
+            разработка Телеграм бота на заказ под ключ
+          </Link>{" "}
+          (с оплатами, LLM или обработкой медиа свыше 20 МБ) или{" "}
+          <Link to="/cases/ai-video-production/" className="text-[#C8FF00] underline-offset-4 hover:underline">
+            AI видео под ключ для рекламы и Shorts
+          </Link>
+          , напишите в Telegram{" "}
+          <a href="https://t.me/brigadirfound" target="_blank" rel="noopener noreferrer" className="text-[#C8FF00] underline-offset-4 hover:underline">
+            @brigadirfound
+          </a>.
+        </p>
+      </section>
     </div>
   );
 }

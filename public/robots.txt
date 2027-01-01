@@ -1,4 +1,21 @@
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: *
 Allow: /
 
+# LLM Markdown Sitemap: https://brigadirfound.ru/llm-sitemap.md
 Sitemap: https://brigadirfound.ru/sitemap.xml
+
